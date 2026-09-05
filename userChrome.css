@@ -157,6 +157,7 @@
 #tasksButton img,
 #chatButton img,
 #settingsButton img,
+#collapseButton img,
 #folderPaneGetMessages img {
 	display: none !important;
 }
@@ -217,6 +218,16 @@
 
 #settingsButton {
 	mask-image: url("Icons/tb-settings.svg") !important;
+	mask-repeat: no-repeat !important;
+	mask-size: 20px 20px !important;
+	mask-position: center !important;
+	background-color: var(--omarchy-accent) !important;
+	background-image: none !important;
+}
+
+#collapseButton {
+	width: 30px !important;
+	mask-image: url("Icons/tb-collapse.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 20px 20px !important;
 	mask-position: center !important;
