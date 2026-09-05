@@ -21,6 +21,15 @@
    this early in the file to be valid CSS. */
 @import url("omarchy-theme.css");
 
+/* --omarchy-accent-raw is the active Omarchy theme's literal accent color.
+   --omarchy-accent is a lightened version of it - this is the one actually
+   used everywhere below (New Message button, selected-message accent,
+   unread indicators, folder icons), so adjusting the mix percentage here
+   is the single place to make the whole theme's accent lighter/darker. */
+:root {
+	--omarchy-accent: color-mix(in srgb, var(--omarchy-accent-raw) 70%, white);
+}
+
 /* Native color variables that a lot of UI is funneled through - overriding
    these here catches things individual selectors below don't, so the whole
    app stays in sync with the active Omarchy theme's accent color:
