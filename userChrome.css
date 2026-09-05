@@ -43,6 +43,10 @@
 	--new-folder-color: var(--omarchy-accent) !important;
 	--new-subject-color: var(--omarchy-accent) !important;
 	--selected-item-color: var(--omarchy-accent) !important;
+	/* Kills the visible divider line between the spaces toolbar and the
+	   folder pane (.spaces-toolbar's border-inline-end uses this), which
+	   didn't match either panel's background. */
+	--sidebar-border-color: transparent !important;
 }
 
 /* =====================================================
@@ -82,11 +86,26 @@
    TAB BAR
    ===================================================== */
 
+/* #navigation-toolbox (the true top strip - #tabs-toolbar itself is
+   collapsed/invisible whenever there's only one tab open) is natively
+   transparent, which let an unstyled native titlebar color show through.
+   Match it to the spaces toolbar's background. */
+#navigation-toolbox {
+	background-color: #f1f0f0 !important;
+}
+
 #tabs-toolbar {
-	background-color: #fff0 !important;
+	background-color: #f1f0f0 !important;
 	background-image: none !important;
 	box-shadow: none !important;
 	margin-bottom: 8px !important;
+}
+
+/* Fallback background for the window body itself, so any thin gap between
+   panels (e.g. around the fixed-position spaces toolbar) reveals this
+   instead of an unstyled native background. */
+#messengerBody {
+	background-color: #f1f0f0 !important;
 }
 
 .tabmail-tab {
@@ -128,7 +147,7 @@
 #spacesToolbar {
 	background-color: #f1f0f0 !important;
 	background-image: none !important;
-	border: 0px !important;
+	border: none !important;
 }
 
 /* Hide default icon images; replaced via background-image below */
@@ -227,6 +246,11 @@
 /* =====================================================
    FOLDER TREE
    ===================================================== */
+
+/* Folder/account names: a touch less than full-strength white */
+#folderTree li > .container > .name {
+	opacity: 0.85;
+}
 
 /* Account-level row: larger text, no icon */
 #folderTree li[data-server-type] > .container > .name {
@@ -1196,6 +1220,20 @@ global-search-bar {
 	}
 
 	#spacesToolbar {
+		background-color: var(--omarchy-bg-1, #262629) !important;
+	}
+
+	/* #navigation-toolbox is the true top strip - see the light-mode rule
+	   above for why #tabs-toolbar alone isn't enough. */
+	#navigation-toolbox {
+		background-color: var(--omarchy-bg-1, #262629) !important;
+	}
+
+	#tabs-toolbar {
+		background-color: var(--omarchy-bg-1, #262629) !important;
+	}
+
+	#messengerBody {
 		background-color: var(--omarchy-bg-1, #262629) !important;
 	}
 
