@@ -21,10 +21,19 @@
    this early in the file to be valid CSS. */
 @import url("omarchy-accent.css");
 
-/* Native "this folder has new mail" indicator color (folder name + its
-   unread-count badge in the folder tree) - tie it to the same accent. */
+/* Native color variables that a lot of UI is funneled through - overriding
+   these here catches things individual selectors below don't, so the whole
+   app stays in sync with the active Omarchy theme's accent color:
+     --new-folder-color   folder name + badge when a folder has new mail
+     --new-subject-color  sender/subject text for a genuinely "new" message
+                           (stronger than plain "unread") in the card list
+     --selected-item-color
+                           background tint behind a selected message and
+                           several other native "selected" surfaces */
 :root {
 	--new-folder-color: var(--omarchy-accent) !important;
+	--new-subject-color: var(--omarchy-accent) !important;
+	--selected-item-color: var(--omarchy-accent) !important;
 }
 
 /* =====================================================
