@@ -40,11 +40,7 @@
    LAYOUT & WINDOW CHROME
    ===================================================== */
 
-/* Hide hamburger menu and keyboard shortcut container */
-#button-appmenu {
-	display: none !important;
-}
-
+/* Keyboard shortcut container */
 .kbd-container {
 	display: none !important;
 }
