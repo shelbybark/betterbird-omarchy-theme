@@ -241,7 +241,7 @@
 /* Folder icon overrides */
 #folderTree li[data-folder-type="inbox"] > .container > .icon {
     content: none !important;
-    mask-image: url("Icons/fl-inbox.svg") !important;
+    mask-image: url("Icons/tb-inbox.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
@@ -253,7 +253,7 @@
 
 #folderTree li[data-folder-type="drafts"] > .container > .icon {
 	content: none !important;
-	mask-image: url("Icons/fl-drafts.svg") !important;
+	mask-image: url("Icons/tb-drafts.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
@@ -262,7 +262,7 @@
 
 #folderTree li[data-folder-type="sent"] > .container > .icon {
 	content: none !important;
-	mask-image: url("Icons/fl-sent.svg") !important;
+	mask-image: url("Icons/tb-sent.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
@@ -270,7 +270,7 @@
 }
 
 #folderTree li[data-folder-type="junk"] > .container > .icon {
-	mask-image: url("Icons/fl-junk.svg") !important;
+	mask-image: url("Icons/tb-junk.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
@@ -278,7 +278,7 @@
 }
 
 #folderTree li[data-folder-type="trash"] > .container > .icon {
-	mask-image: url("Icons/fl-trash.svg") !important;
+	mask-image: url("Icons/tb-trash.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
@@ -286,7 +286,7 @@
 }
 
 #folderTree li[data-folder-type="archive"] > .container > .icon {
-	mask-image: url("Icons/fl-archive.svg") !important;
+	mask-image: url("Icons/tb-archive.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
@@ -294,7 +294,7 @@
 }
 
 #folderTree li[data-folder-type="outbox"] > .container > .icon {
-	mask-image: url("Icons/fl-outbox.svg") !important;
+	mask-image: url("Icons/tb-outbox.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
@@ -304,7 +304,7 @@
 /* Templates Icon */
 #folderTree li[data-folder-type="templates"] > .container > .icon {
     content: none !important;
-    mask-image: url("Icons/fl-templates.svg") !important;
+    mask-image: url("Icons/tb-templates.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
@@ -317,7 +317,7 @@
 /* Generic folder icon */
 #folderTree li:not([data-folder-type]) > .container > .icon {
     content: none !important;
-    mask-image: url("Icons/fl-folder.svg") !important;
+    mask-image: url("Icons/tb-folder.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
@@ -327,7 +327,7 @@
 /* Search (saved search) folder icon */
 #folderTree li[data-folder-type="virtual"] > .container > .icon {
     content: none !important;
-    mask-image: url("Icons/fl-folder-search.svg") !important;
+    mask-image: url("Icons/tb-folder-search.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
@@ -344,7 +344,7 @@
     width: 16px !important;
     height: 16px !important;
     background-color: var(--icon-color) !important; 
-    mask-image: url("Icons/ic_fluent_tag_24_filled.svg") !important;
+    mask-image: url("Icons/tb-tag.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
@@ -365,7 +365,7 @@
     display: block !important;
     width: 16px !important;
     height: 16px !important;
-    mask-image: url("Icons/ic_fluent_mail_all_24_filled.svg") !important;
+    mask-image: url("Icons/tb-mail.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
