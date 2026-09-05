@@ -49,6 +49,24 @@
 	--sidebar-border-color: transparent !important;
 }
 
+/* Shared native icon tokens - these back the "spaces" pinned-button menu
+   that replaces the spaces toolbar when it's collapsed (Mail/Address
+   Book/Calendar/Tasks/Chat/Settings/collapse-arrow menu items), and the
+   collapsed toolbar's own stand-in button icon. They're consumed via
+   -moz-context-properties (fill/stroke set to "context-fill"/
+   "context-stroke" inside the SVG), so these need the *-ctx.svg variants
+   of our Tabler icons, not the plain mask-image ones used elsewhere. */
+:root {
+	--icon-mail: url("Icons/tb-mail-ctx.svg") !important;
+	--icon-address-book: url("Icons/tb-contacts-ctx.svg") !important;
+	--icon-calendar: url("Icons/tb-calendar-ctx.svg") !important;
+	--icon-tasks: url("Icons/tb-tasks-ctx.svg") !important;
+	--icon-chat: url("Icons/tb-chat-ctx.svg") !important;
+	--icon-settings: url("Icons/tb-settings-ctx.svg") !important;
+	--icon-collapse: url("Icons/tb-collapse-ctx.svg") !important;
+	--icon-spaces-menu: url("Icons/tb-spaces-menu-ctx.svg") !important;
+}
+
 /* =====================================================
    LAYOUT & WINDOW CHROME
    ===================================================== */
