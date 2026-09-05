@@ -232,32 +232,36 @@
 /* Folder icon overrides */
 #folderTree li[data-folder-type="inbox"] > .container > .icon {
     content: none !important;
-    mask-image: url("Icons/inbox.svg") !important;
+    mask-image: url("Icons/fl-inbox.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
-    background-color: #5aa4ef !important;
+    background-color: var(--omarchy-accent) !important;
 }
 #folderTree li[data-folder-type="inbox"] > .container > .icon[style*="--icon-color"] {
     background-color: var(--icon-color) !important;
 }
 
 #folderTree li[data-folder-type="drafts"] > .container > .icon {
-	background-image: url("Icons/drafts.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 16px 16px !important;
-	background-position: center !important;
+	content: none !important;
+	mask-image: url("Icons/fl-drafts.svg") !important;
+	mask-repeat: no-repeat !important;
+	mask-size: 16px 16px !important;
+	mask-position: center !important;
+	background-color: var(--omarchy-accent) !important;
 }
 
 #folderTree li[data-folder-type="sent"] > .container > .icon {
-	background-image: url("Icons/sent.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 16px 16px !important;
-	background-position: center !important;
+	content: none !important;
+	mask-image: url("Icons/fl-sent.svg") !important;
+	mask-repeat: no-repeat !important;
+	mask-size: 16px 16px !important;
+	mask-position: center !important;
+	background-color: var(--omarchy-accent) !important;
 }
 
 #folderTree li[data-folder-type="junk"] > .container > .icon {
-	mask-image: url("Icons/junk.svg") !important;
+	mask-image: url("Icons/fl-junk.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
@@ -265,7 +269,7 @@
 }
 
 #folderTree li[data-folder-type="trash"] > .container > .icon {
-	mask-image: url("Icons/trash.svg") !important;
+	mask-image: url("Icons/fl-trash.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
@@ -273,29 +277,29 @@
 }
 
 #folderTree li[data-folder-type="archive"] > .container > .icon {
-	mask-image: url("Icons/archive.svg") !important;
+	mask-image: url("Icons/fl-archive.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
-	background-color: #8785a3 !important;
+	background-color: var(--omarchy-accent) !important;
 }
 
 #folderTree li[data-folder-type="outbox"] > .container > .icon {
-	mask-image: url("Icons/outbox.svg") !important;
+	mask-image: url("Icons/fl-outbox.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
-	background-color: #6aadb5 !important;
+	background-color: var(--omarchy-accent) !important;
 }
 
 /* Templates Icon */
 #folderTree li[data-folder-type="templates"] > .container > .icon {
     content: none !important;
-    mask-image: url("Icons/templates.svg") !important;
+    mask-image: url("Icons/fl-templates.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
-    background-color: #21a366 !important; /* replace with your preferred colour */
+    background-color: var(--omarchy-accent) !important;
 }
 #folderTree li[data-folder-type="templates"] > .container > .icon[style*="--icon-color"] {
     background-color: var(--icon-color) !important;
@@ -304,21 +308,21 @@
 /* Generic folder icon */
 #folderTree li:not([data-folder-type]) > .container > .icon {
     content: none !important;
-    mask-image: url("Icons/folder.svg") !important;
+    mask-image: url("Icons/fl-folder.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
-    background-color: #ffcc42 !important;
+    background-color: var(--omarchy-accent) !important;
 }
 
 /* Search (saved search) folder icon */
 #folderTree li[data-folder-type="virtual"] > .container > .icon {
     content: none !important;
-    mask-image: url("Icons/folder-search.svg") !important;
+    mask-image: url("Icons/fl-folder-search.svg") !important;
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
-    background-color: #1da0e4 !important;
+    background-color: var(--omarchy-accent) !important;
 }
 
 #folderTree li:not([data-folder-type]) > .container > .icon[style*="--icon-color"] {
@@ -356,7 +360,7 @@
     mask-repeat: no-repeat !important;
     mask-size: 16px 16px !important;
     mask-position: center !important;
-    background-color: #5aa4ef !important;
+    background-color: var(--omarchy-accent) !important;
 }
 
 /* Unread count badge */
@@ -1019,22 +1023,6 @@ global-search-bar {
 	background-color: #525b65 !important;
 	width: 16px !important;
 	height: 16px !important;
-}
-
-#folderTree li[data-folder-type="drafts"] > .container > .icon {
-    mask-image: url("Icons/drafts.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: var(--folder-color-draft) !important;
-}
-
-#folderTree li[data-folder-type="sent"] > .container > .icon {
-    mask-image: url("Icons/sent.svg") !important;
-    mask-repeat: no-repeat !important;
-    mask-size: 16px 16px !important;
-    mask-position: center !important;
-    background-color: var(--folder-color-sent) !important;
 }
 
 .tab-icon-image[src*="chrome://messenger/skin/icons/new/compact/spam.svg"] {
