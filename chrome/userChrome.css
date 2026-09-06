@@ -1224,11 +1224,11 @@ global-search-bar {
 
 	/* Tie the app's dark neutral surfaces to the active Omarchy theme's
 	   background gradient instead of Thunderbird's own fixed grays, as a
-	   depth gradient running darkest-chrome -> lightest-content:
+	   gradient with light chrome framing dark content:
 
-	     spaces toolbar + top bar   --omarchy-bg-1  (dark_background)
+	     spaces toolbar + top bar   --omarchy-bg-3  (lighter_background)
 	     folder pane + message pane --omarchy-bg-2  (background)
-	     message list               --omarchy-bg-3  (lighter_background)
+	     message list               --omarchy-bg-1  (dark_background)
 
 	   The rail/top bar values live with their own rules further down; the
 	   two set here are the native tokens the panes read:
@@ -1240,13 +1240,13 @@ global-search-bar {
 	   Falls back to Thunderbird's defaults if the generated
 	   omarchy-theme.css hasn't run yet. */
 	:root {
-		--layout-background-0: var(--omarchy-bg-3, #18181b) !important;
+		--layout-background-0: var(--omarchy-bg-1, #18181b) !important;
 		--layout-background-1: var(--omarchy-bg-2, #27272a) !important;
 		--layout-background-2: var(--omarchy-bg-3, #3f3f46) !important;
 		--layout-background-3: var(--omarchy-bg-3, #52525b) !important;
 		--layout-background-4: color-mix(in srgb, var(--omarchy-bg-3, #52525b) 80%, white) !important;
-		--tree-view-bg: var(--omarchy-bg-3, #18181b) !important;
-		--tree-pane-background: var(--omarchy-bg-3, #18181b) !important;
+		--tree-view-bg: var(--omarchy-bg-1, #18181b) !important;
+		--tree-pane-background: var(--omarchy-bg-1, #18181b) !important;
 	}
 
 	/* Custom maximise icon — dark (Windows only) */
@@ -1274,28 +1274,31 @@ global-search-bar {
 	}
 
 	#spacesToolbar {
-		background-color: var(--omarchy-bg-1, #262629) !important;
+		background-color: var(--omarchy-bg-3, #262629) !important;
 	}
 
-	/* Current space: two steps up the background gradient from the rail,
-	   so it's clearly the selected one without needing the accent color. */
+	/* Current space: the rail is already the lightest tier, so lift the
+	   active button slightly above it rather than stepping to another
+	   token. */
 	#spacesToolbar .spaces-toolbar-button.current,
 	#spacesToolbar .spaces-toolbar-button.current:hover {
-		background-color: var(--omarchy-bg-3, #3a3a3a) !important;
+		background-color: color-mix(in srgb, var(--omarchy-bg-3, #3a3a3a) 82%, white) !important;
 	}
 
 	/* #navigation-toolbox is the true top strip - see the light-mode rule
 	   above for why #tabs-toolbar alone isn't enough. */
 	#navigation-toolbox {
-		background-color: var(--omarchy-bg-1, #262629) !important;
+		background-color: var(--omarchy-bg-3, #262629) !important;
 	}
 
 	#tabs-toolbar {
-		background-color: var(--omarchy-bg-1, #262629) !important;
+		background-color: var(--omarchy-bg-3, #262629) !important;
 	}
 
+	/* Only shows through gaps; matches the folder pane, which is what sits
+	   against its leading edge. */
 	#messengerBody {
-		background-color: var(--omarchy-bg-1, #262629) !important;
+		background-color: var(--omarchy-bg-2, #262629) !important;
 	}
 
 	/* These sit on the message pane, which is --omarchy-bg-2 - so they need
