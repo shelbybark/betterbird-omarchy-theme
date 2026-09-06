@@ -171,10 +171,25 @@
    SPACES TOOLBAR & SIDEBAR ICONS
    ===================================================== */
 
+/* The spaces toolbar is position:fixed and sized by its content, but
+   #messengerBody is pushed over by a flat --spaces-total-width regardless
+   (see .spaces-toolbar's "& ~ #messengerBody" rule in spacesToolbar.css).
+   Since this theme forces its own button widths, the two drifted apart and
+   left a transparent strip between the toolbar and the folder pane that
+   showed the desktop through. Pinning the toolbar to the same variable the
+   reservation uses keeps them in lockstep, whatever the UI density is. */
 #spacesToolbar {
 	background-color: #f1f0f0 !important;
 	background-image: none !important;
 	border: none !important;
+	inline-size: var(--spaces-total-width) !important;
+	box-sizing: border-box !important;
+}
+
+/* Buttons align to the start of the toolbar natively; center them so they
+   stay visually centered in the pinned-width column. */
+.spaces-toolbar-container {
+	align-items: center !important;
 }
 
 /* Hide default icon images; replaced via background-image below */
