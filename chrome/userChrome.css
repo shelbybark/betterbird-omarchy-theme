@@ -1227,8 +1227,13 @@ global-search-bar {
 	   gradient with light chrome framing dark content:
 
 	     spaces toolbar + top bar   --omarchy-bg-3  (lighter_background)
-	     folder pane + message pane --omarchy-bg-2  (background)
+	     message (reading) pane     --omarchy-bg-3  (lighter_background)
+	     folder pane                --omarchy-bg-2  (background)
 	     message list               --omarchy-bg-1  (dark_background)
+
+	   --layout-background-1 drives the folder pane AND the reading pane
+	   natively, so the reading pane is pulled back out to bg-3 by its own
+	   rule below.
 
 	   The rail/top bar values live with their own rules further down; the
 	   two set here are the native tokens the panes read:
@@ -1277,6 +1282,13 @@ global-search-bar {
 		background-color: var(--omarchy-bg-3, #262629) !important;
 	}
 
+	/* Natively this follows --layout-background-1 along with the folder
+	   pane; lift it to the light tier so the reading pane matches the
+	   chrome framing it instead. */
+	#messagePane {
+		background-color: var(--omarchy-bg-3, #262629) !important;
+	}
+
 	/* Current space: the rail is already the lightest tier, so lift the
 	   active button slightly above it rather than stepping to another
 	   token. */
@@ -1301,15 +1313,14 @@ global-search-bar {
 		background-color: var(--omarchy-bg-2, #262629) !important;
 	}
 
-	/* These sit on the message pane, which is --omarchy-bg-2 - so they need
-	   to be a step lighter than that to still read as buttons, not a step
-	   darker like they were when the pane was --omarchy-bg-1. */
+	/* These sit on the message pane, which is itself bg-3 now, so they have
+	   to lift above it rather than step to another token. */
 	.toolbarbutton-1 {
-		background-color: var(--omarchy-bg-3, #3a3a3a) !important;
+		background-color: color-mix(in srgb, var(--omarchy-bg-3, #3a3a3a) 88%, white) !important;
 	}
 
 	.toolbarbutton-1:hover {
-		background-color: color-mix(in srgb, var(--omarchy-bg-3, #272727) 80%, white) !important;
+		background-color: color-mix(in srgb, var(--omarchy-bg-3, #272727) 76%, white) !important;
 	}
 
 	.tabmail-tab[selected="true"] {
