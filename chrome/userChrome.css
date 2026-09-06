@@ -1227,13 +1227,13 @@ global-search-bar {
 	   gradient with light chrome framing dark content:
 
 	     spaces toolbar + top bar   --omarchy-bg-3  (lighter_background)
-	     message (reading) pane     --omarchy-bg-3  (lighter_background)
+	     message list               --omarchy-bg-3  (lighter_background)
 	     folder pane                --omarchy-bg-2  (background)
-	     message list               --omarchy-bg-1  (dark_background)
+	     message (reading) pane     --omarchy-bg-2  (background)
 
-	   --layout-background-1 drives the folder pane AND the reading pane
-	   natively, so the reading pane is pulled back out to bg-3 by its own
-	   rule below.
+	   --layout-background-1 covers both the folder pane and the reading
+	   pane natively, which is what we want here, so neither needs a rule
+	   of its own.
 
 	   The rail/top bar values live with their own rules further down; the
 	   two set here are the native tokens the panes read:
@@ -1245,13 +1245,13 @@ global-search-bar {
 	   Falls back to Thunderbird's defaults if the generated
 	   omarchy-theme.css hasn't run yet. */
 	:root {
-		--layout-background-0: var(--omarchy-bg-1, #18181b) !important;
+		--layout-background-0: var(--omarchy-bg-3, #18181b) !important;
 		--layout-background-1: var(--omarchy-bg-2, #27272a) !important;
 		--layout-background-2: var(--omarchy-bg-3, #3f3f46) !important;
 		--layout-background-3: var(--omarchy-bg-3, #52525b) !important;
 		--layout-background-4: color-mix(in srgb, var(--omarchy-bg-3, #52525b) 80%, white) !important;
-		--tree-view-bg: var(--omarchy-bg-1, #18181b) !important;
-		--tree-pane-background: var(--omarchy-bg-1, #18181b) !important;
+		--tree-view-bg: var(--omarchy-bg-3, #18181b) !important;
+		--tree-pane-background: var(--omarchy-bg-3, #18181b) !important;
 	}
 
 	/* Custom maximise icon — dark (Windows only) */
@@ -1282,13 +1282,6 @@ global-search-bar {
 		background-color: var(--omarchy-bg-3, #262629) !important;
 	}
 
-	/* Natively this follows --layout-background-1 along with the folder
-	   pane; lift it to the light tier so the reading pane matches the
-	   chrome framing it instead. */
-	#messagePane {
-		background-color: var(--omarchy-bg-3, #262629) !important;
-	}
-
 	/* Current space: the rail is already the lightest tier, so lift the
 	   active button slightly above it rather than stepping to another
 	   token. */
@@ -1313,14 +1306,14 @@ global-search-bar {
 		background-color: var(--omarchy-bg-2, #262629) !important;
 	}
 
-	/* These sit on the message pane, which is itself bg-3 now, so they have
-	   to lift above it rather than step to another token. */
+	/* These sit on the message pane, which is --omarchy-bg-2, so one step
+	   up the gradient is enough to read as a button. */
 	.toolbarbutton-1 {
-		background-color: color-mix(in srgb, var(--omarchy-bg-3, #3a3a3a) 88%, white) !important;
+		background-color: var(--omarchy-bg-3, #3a3a3a) !important;
 	}
 
 	.toolbarbutton-1:hover {
-		background-color: color-mix(in srgb, var(--omarchy-bg-3, #272727) 76%, white) !important;
+		background-color: color-mix(in srgb, var(--omarchy-bg-3, #272727) 80%, white) !important;
 	}
 
 	.tabmail-tab[selected="true"] {
