@@ -277,6 +277,20 @@
 }
 
 /* New Message button: follow the active Omarchy theme's accent color */
+/* Some Omarchy themes' accents are light enough that white "New Message"
+   text/icon reads poorly on them. Rather than pick a fixed text color,
+   compute it from the accent's own OKLCH lightness: clamp(...) forces the
+   result to pure white (l=1) when the accent is dark (l below the 0.7
+   threshold) or pure black (l=0) when it's light, since (l - 0.7) * -1000
+   is always a huge positive or huge negative number that the clamp snaps
+   to one end or the other. Overriding --button-primary-text-color (rather
+   than just setting color on #folderPaneWriteMessage) also fixes the "+"
+   icon, which is colored through this same native variable, and covers
+   any other native "primary button" elsewhere in the app for free. */
+:root {
+	--button-primary-text-color: oklch(from var(--omarchy-accent) clamp(0, (l - 0.7) * -1000, 1) 0 0) !important;
+}
+
 #folderPaneWriteMessage {
 	background-color: var(--omarchy-accent) !important;
 }
