@@ -200,72 +200,52 @@
 #calendarButton,
 #tasksButton,
 #chatButton,
-#settingsButton {
-	width: 30px !important;
-}
-
-#mailButton {
-	mask-image: url("Icons/tb-mail.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 20px 20px !important;
-	mask-position: center !important;
-	background-color: var(--omarchy-accent) !important;
-	background-image: none !important;
-}
-
-#addressBookButton {
-	mask-image: url("Icons/tb-contacts.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 20px 20px !important;
-	mask-position: center !important;
-	background-color: var(--omarchy-accent) !important;
-	background-image: none !important;
-}
-
-#calendarButton {
-	mask-image: url("Icons/tb-calendar.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 18px 18px !important;
-	mask-position: center !important;
-	background-color: var(--omarchy-accent) !important;
-	background-image: none !important;
-}
-
-#tasksButton {
-	mask-image: url("Icons/tb-tasks.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 20px 20px !important;
-	mask-position: center !important;
-	background-color: var(--omarchy-accent) !important;
-	background-image: none !important;
-}
-
-#chatButton {
-	mask-image: url("Icons/tb-chat.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 20px 20px !important;
-	mask-position: center !important;
-	background-color: var(--omarchy-accent) !important;
-	background-image: none !important;
-}
-
-#settingsButton {
-	mask-image: url("Icons/tb-settings.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 20px 20px !important;
-	mask-position: center !important;
-	background-color: var(--omarchy-accent) !important;
-	background-image: none !important;
-}
-
+#settingsButton,
 #collapseButton {
 	width: 30px !important;
-	mask-image: url("Icons/tb-collapse.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 20px 20px !important;
-	mask-position: center !important;
-	background-color: var(--omarchy-accent) !important;
 	background-image: none !important;
+	border-radius: 6px !important;
+}
+
+/* The icon is drawn on a pseudo-element rather than by masking the button
+   itself: a mask clips everything the element paints to the icon's
+   silhouette, which would take the button's own background - and so the
+   current-space highlight below - with it. */
+#mailButton::before,
+#addressBookButton::before,
+#calendarButton::before,
+#tasksButton::before,
+#chatButton::before,
+#settingsButton::before,
+#collapseButton::before {
+	content: "" !important;
+	display: block !important;
+	inline-size: 20px !important;
+	block-size: 20px !important;
+	mask-repeat: no-repeat !important;
+	mask-position: center !important;
+	mask-size: 20px 20px !important;
+	background-color: var(--omarchy-accent) !important;
+}
+
+#mailButton::before { mask-image: url("Icons/tb-mail.svg") !important; }
+#addressBookButton::before { mask-image: url("Icons/tb-contacts.svg") !important; }
+#calendarButton::before { mask-image: url("Icons/tb-calendar.svg") !important; mask-size: 18px 18px !important; }
+#tasksButton::before { mask-image: url("Icons/tb-tasks.svg") !important; }
+#chatButton::before { mask-image: url("Icons/tb-chat.svg") !important; }
+#settingsButton::before { mask-image: url("Icons/tb-settings.svg") !important; }
+#collapseButton::before { mask-image: url("Icons/tb-collapse.svg") !important; }
+
+/* Current space: one step lighter than the rail so the active section
+   reads as selected. Native styling fills this with the accent color,
+   which is far too loud next to accent-colored icons. */
+#spacesToolbar .spaces-toolbar-button.current,
+#spacesToolbar .spaces-toolbar-button.current:hover {
+	background-color: #dcdcdc !important;
+}
+
+#spacesToolbar .spaces-toolbar-button:not(.current):hover {
+	background-color: color-mix(in srgb, currentColor 12%, transparent) !important;
 }
 
 /* Hide settings button label text */
@@ -1242,24 +1222,31 @@ global-search-bar {
 
 @media (prefers-color-scheme: dark) {
 
-	/* Tie the app's dark neutral surface grays (toolbars, buttons, the
-	   deep background behind the folder/thread panes) to the active
-	   Omarchy theme's background gradient instead of Thunderbird's own
-	   fixed grays. Falls back to Thunderbird's defaults if the generated
+	/* Tie the app's dark neutral surfaces to the active Omarchy theme's
+	   background gradient instead of Thunderbird's own fixed grays, as a
+	   depth gradient running darkest-chrome -> lightest-content:
+
+	     spaces toolbar + top bar   --omarchy-bg-1  (dark_background)
+	     folder pane + message pane --omarchy-bg-2  (background)
+	     message list               --omarchy-bg-3  (lighter_background)
+
+	   The rail/top bar values live with their own rules further down; the
+	   two set here are the native tokens the panes read:
+	     --layout-background-1  folder pane (--sidebar-background) and the
+	                            message reading pane
+	     --layout-background-0  the message list - both the pane behind the
+	                            cards and --tree-card-background itself
+
+	   Falls back to Thunderbird's defaults if the generated
 	   omarchy-theme.css hasn't run yet. */
-	/* --omarchy-bg-2 is colors.toml's plain "background" field - the same
-	   value Omarchy renders ghostty.conf's "background" from, which is what
-	   WezTerm's omarchy.lua reads. Using it here (not the darker/dark
-	   variants) for the main content area is what makes this match a
-	   terminal's background instead of looking a shade darker. */
 	:root {
-		--layout-background-0: var(--omarchy-bg-2, #18181b) !important;
-		--layout-background-1: var(--omarchy-bg-1, #27272a) !important;
+		--layout-background-0: var(--omarchy-bg-3, #18181b) !important;
+		--layout-background-1: var(--omarchy-bg-2, #27272a) !important;
 		--layout-background-2: var(--omarchy-bg-3, #3f3f46) !important;
 		--layout-background-3: var(--omarchy-bg-3, #52525b) !important;
 		--layout-background-4: color-mix(in srgb, var(--omarchy-bg-3, #52525b) 80%, white) !important;
-		--tree-view-bg: var(--omarchy-bg-2, #18181b) !important;
-		--tree-pane-background: var(--omarchy-bg-2, #18181b) !important;
+		--tree-view-bg: var(--omarchy-bg-3, #18181b) !important;
+		--tree-pane-background: var(--omarchy-bg-3, #18181b) !important;
 	}
 
 	/* Custom maximise icon — dark (Windows only) */
@@ -1290,6 +1277,13 @@ global-search-bar {
 		background-color: var(--omarchy-bg-1, #262629) !important;
 	}
 
+	/* Current space: two steps up the background gradient from the rail,
+	   so it's clearly the selected one without needing the accent color. */
+	#spacesToolbar .spaces-toolbar-button.current,
+	#spacesToolbar .spaces-toolbar-button.current:hover {
+		background-color: var(--omarchy-bg-3, #3a3a3a) !important;
+	}
+
 	/* #navigation-toolbox is the true top strip - see the light-mode rule
 	   above for why #tabs-toolbar alone isn't enough. */
 	#navigation-toolbox {
@@ -1304,12 +1298,15 @@ global-search-bar {
 		background-color: var(--omarchy-bg-1, #262629) !important;
 	}
 
+	/* These sit on the message pane, which is --omarchy-bg-2 - so they need
+	   to be a step lighter than that to still read as buttons, not a step
+	   darker like they were when the pane was --omarchy-bg-1. */
 	.toolbarbutton-1 {
-		background-color: var(--omarchy-bg-2, #3a3a3a) !important;
+		background-color: var(--omarchy-bg-3, #3a3a3a) !important;
 	}
 
 	.toolbarbutton-1:hover {
-		background-color: var(--omarchy-bg-1, #272727) !important;
+		background-color: color-mix(in srgb, var(--omarchy-bg-3, #272727) 80%, white) !important;
 	}
 
 	.tabmail-tab[selected="true"] {
