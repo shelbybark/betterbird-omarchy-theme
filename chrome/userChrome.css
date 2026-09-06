@@ -49,32 +49,23 @@
 	--sidebar-border-color: transparent !important;
 }
 
-/* Shared native icon tokens - these back the "spaces" pinned-button menu
-   that replaces the spaces toolbar when it's collapsed (Mail/Address
-   Book/Calendar/Tasks/Chat/Settings/collapse-arrow menu items), and the
-   collapsed toolbar's own stand-in button icon.
+/* The --icon-* tokens backing the "Spaces Menu" button (shown in place of
+   the spaces toolbar when it's collapsed) and its dropdown items are set in
+   the generated omarchy-theme.css above, not here: they have to be absolute
+   file:// URLs, because a relative url() inside a custom property doesn't
+   resolve against userChrome.css once it's substituted into one of
+   Thunderbird's own stylesheets - the icon just silently fails to load.
+   Generating them keeps machine-specific paths out of this file.
 
-   These are normally consumed via -moz-context-properties
-   (fill="context-fill"/stroke="context-stroke" inside the SVG), which lets
-   Thunderbird recolor them to match text color. #spacesPinnedButton's real
-   class ("button toolbar-button") doesn't actually match the selector that
-   sets -moz-context-properties though, so context-stroke silently falls
-   back to its CSS-initial value - "none" - making a stroke-only icon
-   (ours) fully invisible. Native icons dodge this because they're built
-   from FILLED shapes (fill="context-fill"), and fill's initial value is
-   "black", so they at least fall back to visible. Using the plain
-   currentColor versions here instead, same fallback logic: worst case
-   they render in the default/inherited color rather than disappearing. */
-:root {
-	--icon-mail: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-mail.svg") !important;
-	--icon-address-book: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-contacts.svg") !important;
-	--icon-calendar: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-calendar.svg") !important;
-	--icon-tasks: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-tasks.svg") !important;
-	--icon-chat: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-chat.svg") !important;
-	--icon-settings: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-settings.svg") !important;
-	--icon-collapse: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-collapse.svg") !important;
-	--icon-spaces-menu: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-spaces-menu.svg") !important;
-}
+   Those icons also can't be recolored from CSS at all. They're normally
+   colored via -moz-context-properties (fill="context-fill" /
+   stroke="context-stroke" inside the SVG), but #spacesPinnedButton's real
+   class ("button toolbar-button") doesn't match the selector that sets that
+   property, so context-stroke falls back to its CSS-initial value - "none" -
+   and a stroke-only icon disappears entirely. Thunderbird's own icons dodge
+   this by being built from FILLED shapes, since fill's initial value is
+   "black". So the stroke color is baked into the SVG files by the same hook
+   instead. */
 
 /* =====================================================
    LAYOUT & WINDOW CHROME

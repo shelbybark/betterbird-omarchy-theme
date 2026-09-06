@@ -1,92 +1,73 @@
-# FluentBird
+# betterbird-omarchy
 
-<p align="center">
-  <picture>
-    <source srcset="https://www.dannyking.co.uk/github/fluentbird-logo dark.png?cb=1" media="(prefers-color-scheme: dark)">
-    <source srcset="https://www.dannyking.co.uk/github/fluentbird-logo.png?cb=1" media="(prefers-color-scheme: light)">
-    <img src="https://www.dannyking.co.uk/github/fluentbird-logo.png" alt="FluentBird Logo" style="width:50%;">
-  </picture>
-</p>
+A [Betterbird](https://www.betterbird.eu/) / Thunderbird `userChrome.css`
+theme that follows the active [Omarchy](https://omarchy.org/) theme's colors.
 
-FluentBird is a userChrome.css theme for Mozilla Thunderbird, that implemenets Windows 11 Fluent Design and Mica transparency materials.
+Started as a fork of [FluentBird](https://github.com/dannyking/fluentbird) by
+Danny King (MIT), then reworked: the Microsoft Fluent look was swapped out for
+[Tabler Icons](https://tabler.io/icons) (MIT), and the hardcoded palette was
+replaced with colors read live from whatever Omarchy theme is applied.
 
-Created by Danny King - www.dannyking.co.uk
+## What follows the Omarchy theme
 
-Released under the MIT License
+Regenerated on every `omarchy theme set` by the included hook:
 
-<p align="center">
-  <img src="https://www.dannyking.co.uk/github/fluentbird-preview.png" alt="FluentBird Screenshot" style="width:90%;">
-</p>
+- **Accent** — New Message button, selected-message bar and background tint,
+  unread indicators, folder-tree and spaces-toolbar icons
+- **Backgrounds** — the message list, folder pane, toolbars and window body
+  are mapped to the theme's `background` / `dark_background` /
+  `darker_background` / `lighter_background`, so the app matches a terminal
+  running the same theme
+- **Contrast** — the New Message button's text and icon flip between black and
+  white automatically, computed from the accent's own OKLCH lightness, so a
+  light accent doesn't end up with unreadable white text
 
----------------------------------------------------------------
+Spam and Trash keep their own distinct colors on purpose, so they stay
+scannable rather than blending into the accent.
 
-Features
---------
-- Implements Fluent Design styling in Thunderbird
-- Supports both dark and light modes (system theme)
-- Enhances and highlights Mica transparency on Windows 11 systems
+## Install
 
-There may be some bugs and issues, specifically when using operating systems other than Windows 11. 
-If reporting an issue, please use the report templates, including the OS and version you're using, the version of Thunderbird, and any specific settings related to the bug. 
-Thanks!
+Betterbird must have `toolkit.legacyUserProfileCustomizations.stylesheets` set
+to `true` (Settings → General → Config Editor).
 
-1.1.4 Release Notes
---------
-- Fixes missing search folder icons with a new fluent icon
-- Fixes missing "twisty" icons on date sort headers
+```bash
+git clone <this repo> ~/code/betterbird-omarchy
 
-Credits
---------
-FluentBird uses Fluent Design icons provided by Microsoft, licensed under the MIT License. 
-Copyright (c) Microsoft Corporation.
+# 1. Symlink chrome/ into your Betterbird profile. Find the profile with:
+#      grep -A2 '\[Install' ~/.thunderbird/profiles.ini
+ln -s ~/code/betterbird-omarchy/chrome \
+      ~/.thunderbird/<your-profile>/chrome
 
+# 2. Symlink the theme-sync hook into Omarchy.
+ln -s ~/code/betterbird-omarchy/hooks/betterbird-theme-sync \
+      ~/.config/omarchy/hooks/theme-set.d/betterbird-theme-sync
 
----------------------------------------------------------------
+# 3. Generate chrome/omarchy-theme.css for the current theme, then restart.
+~/.config/omarchy/hooks/theme-set.d/betterbird-theme-sync
+```
 
-Setup Instructions
-------------------
+The hook derives the theme directory from its own symlinked location, so
+cloning somewhere other than `~/code` needs no edits. Set
+`BETTERBIRD_CHROME_DIR` if you install it some other way.
 
-1. Enable userChrome.css
-   - Open Thunderbird  
-   - Go to **Settings** > **General**  
-   - Click **Config Editor…** under **Advanced**  
-   - Search for `toolkit.legacyUserProfileCustomizations.stylesheets`  
-   - Set it to `true`  
-   - Restart Thunderbird
+This theme is built for the Cards message layout — Settings → Layout with
+`mail.threadpane.listview = 0` and `mail.threadpane.cardsview.rowcount = 2`.
 
-2. Enable the Mica flags in Thunderbird’s (Firefox-based) advanced configuration:  
-   - Open Thunderbird  
-   - Go to **Settings** > **General**  
-   - Scroll down and click **Config Editor…** under **Advanced**  
-   - In the search bar, type `widget.windows.mica` and set it to `true`  
-   - Search for `widget.windows.mica.popups` and set it to `2`
+## Notes
 
-3. Make sure no other theme is selected in Thunderbird settings.
-   *Do not* select Light, Dark, or any theme from the Thunderbird extension store.
-   The theme must be set to "System Theme" or simply unselected.
+- **Restarting is required.** Gecko reads `userChrome.css` once at startup and
+  has no supported way to hot-reload it, so unlike most Omarchy-themed apps
+  this one doesn't recolor live — restart Betterbird after a theme change. The
+  hook fires a notification as a reminder.
+- **`chrome/Icons/tb-*.svg` change on theme switches.** A few icons are drawn
+  through `list-style-image`, which can't pick up a CSS custom property for
+  color, so the hook bakes the color into the files. They'll show as modified
+  in `git status` after switching themes; that's expected.
+- `chrome/omarchy-theme.css` is generated and gitignored.
 
-4. Copy the included files to the `chrome` folder in your Thunderbird profile directory:
-   - Click on Help > Troubleshooting information
-   - Scroll down to "Profile Folder" under "Application Basics" and click "Open Folder"
-   - Create a new folder named `chrome` inside your profile folder, if it does not already exist
-   - Place the userChrome.css file and all folders into the 'chrome' directory
-   
-5. Restart Thunderbird.
+## Credits
 
----------------------------------------------------------------
-
-Known Issues
-------------
-- Untested on Mac and Linux (should work, but without Mica).
-- Report issues via the GitHub repository.
-
-Also, note that some areas of ThunderBird are rendered outside of the influence of userChrome.css in a "Shadow DOM" - as such, it is not possible to fully theme all elements of Thunderbird.
-
-- The mail section is fully themed, as is the general window chrome. The Contacts, Calendar, Tasks and Chat functions have limited themeing in some areas.
-- It isn't possible to style the new message / reply message window, or any other pop-up windows.
-- As they are entirely contained within a Shadow DOM, it is also not possible to theme the settings areas.
-
----------------------------------------------------------------
-
-Questions?  
-Check the GitHub repo or open an issue there. Enjoy!
+- [FluentBird](https://github.com/dannyking/fluentbird) — Danny King (MIT), the
+  original theme this forked from. Its license and README are kept in
+  `chrome/`.
+- [Tabler Icons](https://tabler.io/icons) — MIT
