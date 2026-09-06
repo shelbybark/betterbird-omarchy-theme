@@ -52,19 +52,28 @@
 /* Shared native icon tokens - these back the "spaces" pinned-button menu
    that replaces the spaces toolbar when it's collapsed (Mail/Address
    Book/Calendar/Tasks/Chat/Settings/collapse-arrow menu items), and the
-   collapsed toolbar's own stand-in button icon. They're consumed via
-   -moz-context-properties (fill/stroke set to "context-fill"/
-   "context-stroke" inside the SVG), so these need the *-ctx.svg variants
-   of our Tabler icons, not the plain mask-image ones used elsewhere. */
+   collapsed toolbar's own stand-in button icon.
+
+   These are normally consumed via -moz-context-properties
+   (fill="context-fill"/stroke="context-stroke" inside the SVG), which lets
+   Thunderbird recolor them to match text color. #spacesPinnedButton's real
+   class ("button toolbar-button") doesn't actually match the selector that
+   sets -moz-context-properties though, so context-stroke silently falls
+   back to its CSS-initial value - "none" - making a stroke-only icon
+   (ours) fully invisible. Native icons dodge this because they're built
+   from FILLED shapes (fill="context-fill"), and fill's initial value is
+   "black", so they at least fall back to visible. Using the plain
+   currentColor versions here instead, same fallback logic: worst case
+   they render in the default/inherited color rather than disappearing. */
 :root {
-	--icon-mail: url("Icons/tb-mail-ctx.svg") !important;
-	--icon-address-book: url("Icons/tb-contacts-ctx.svg") !important;
-	--icon-calendar: url("Icons/tb-calendar-ctx.svg") !important;
-	--icon-tasks: url("Icons/tb-tasks-ctx.svg") !important;
-	--icon-chat: url("Icons/tb-chat-ctx.svg") !important;
-	--icon-settings: url("Icons/tb-settings-ctx.svg") !important;
-	--icon-collapse: url("Icons/tb-collapse-ctx.svg") !important;
-	--icon-spaces-menu: url("Icons/tb-spaces-menu-ctx.svg") !important;
+	--icon-mail: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-mail.svg") !important;
+	--icon-address-book: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-contacts.svg") !important;
+	--icon-calendar: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-calendar.svg") !important;
+	--icon-tasks: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-tasks.svg") !important;
+	--icon-chat: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-chat.svg") !important;
+	--icon-settings: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-settings.svg") !important;
+	--icon-collapse: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-collapse.svg") !important;
+	--icon-spaces-menu: url("file:///home/shelbybark/.thunderbird/korbbg8b.default-default/chrome/Icons/tb-spaces-menu.svg") !important;
 }
 
 /* =====================================================
