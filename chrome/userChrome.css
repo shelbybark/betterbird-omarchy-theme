@@ -254,12 +254,24 @@
 	color: #fff0 !important;
 }
 
+/* Get Messages: same pseudo-element treatment as the spaces toolbar, so
+   the button keeps its own hover background instead of having it clipped
+   to the icon silhouette by the mask. */
 #folderPaneGetMessages {
-	background-image: url("Icons/sync.svg") !important;
-	background-repeat: no-repeat !important;
-	background-size: 20px 20px !important;
-	background-position: center !important;
+	background-image: none !important;
 	width: 30px !important;
+}
+
+#folderPaneGetMessages::before {
+	content: "" !important;
+	display: block !important;
+	inline-size: 20px !important;
+	block-size: 20px !important;
+	mask-image: url("Icons/tb-refresh.svg") !important;
+	mask-repeat: no-repeat !important;
+	mask-position: center !important;
+	mask-size: 20px 20px !important;
+	background-color: var(--omarchy-accent) !important;
 }
 
 /* New Message button: follow the active Omarchy theme's accent color */
