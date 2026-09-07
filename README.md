@@ -8,6 +8,9 @@ Danny King (MIT), then reworked: the Microsoft Fluent look was swapped out for
 [Tabler Icons](https://tabler.io/icons) (MIT), and the hardcoded palette was
 replaced with colors read live from whatever Omarchy theme is applied.
 
+![Betterbird with the theme applied, showing the folder pane, message list and
+reading pane picking up the active Omarchy theme's colors](docs/screenshot.png)
+
 ## What follows the Omarchy theme
 
 Regenerated on every `omarchy theme set` by the included hook:
