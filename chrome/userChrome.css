@@ -28,6 +28,13 @@
    is the single place to make the whole theme's accent lighter/darker. */
 :root {
 	--omarchy-accent: color-mix(in srgb, var(--omarchy-accent-raw) 70%, white);
+
+	/* Omarchy accents are pastel by design, and --omarchy-accent lightens
+	   them further so icons read against dark surfaces. That's the wrong
+	   color to *fill* something with: a big pale button forces the
+	   auto-contrast text to land on black. This is the same hue taken the
+	   other way for solid fills, deep enough that light text sits on it. */
+	--omarchy-accent-solid: color-mix(in srgb, var(--omarchy-accent-raw) 72%, black);
 }
 
 /* Native color variables that a lot of UI is funneled through - overriding
@@ -395,19 +402,11 @@
    icon, which is colored through this same native variable, and covers
    any other native "primary button" elsewhere in the app for free. */
 :root {
-	--button-primary-text-color: oklch(from var(--omarchy-accent) clamp(0, (l - 0.7) * -1000, 1) 0 0) !important;
-}
-
-#folderPaneWriteMessage {
-	background-color: var(--omarchy-accent) !important;
-}
-
-#folderPaneWriteMessage:hover:not(:disabled) {
-	background-color: color-mix(in srgb, var(--omarchy-accent) 80%, black) !important;
-}
-
-#folderPaneWriteMessage:active:not(:disabled) {
-	background-color: color-mix(in srgb, var(--omarchy-accent) 70%, black) !important;
+	--button-primary-background-color: var(--omarchy-accent-solid) !important;
+	--button-primary-hover-background-color: color-mix(in srgb, var(--omarchy-accent-solid) 85%, black) !important;
+	--button-primary-active-background-color: color-mix(in srgb, var(--omarchy-accent-solid) 75%, black) !important;
+	--button-primary-border-color: color-mix(in srgb, var(--omarchy-accent-solid) 80%, black) !important;
+	--button-primary-text-color: oklch(from var(--omarchy-accent-solid) clamp(0, (l - 0.7) * -1000, 1) 0 0) !important;
 }
 
 
