@@ -681,10 +681,27 @@ tr.children .thread-card-button:has(.thread-replies[data-l10n-id]) ~ .thread-car
 .sender {
 	font-size: 1.15rem !important;
 	font-weight: 500 !important;
-	margin-top: 8px !important;
+	/* No top margin. The sender span fills .thread-card-row rather than
+	   sizing to its own text, and the card's total height is fixed, so any
+	   margin here comes straight off the bottom of the sender's box - which
+	   is where the descenders of g/j/p/y live. An 8px margin sheared them
+	   off flat; spacing above the sender comes from the card's own padding
+	   instead. */
+	margin-top: 0 !important;
 	/* Cancel the extra inset before the account-indicator slot so the sender
 	   lines up with the subject line below it. */
 	margin-inline-start: -4px !important;
+}
+
+/* Descender room for the sender and subject lines. Both carry
+   overflow:hidden natively - that's what makes the ellipsis work - and
+   overflow clips at the padding box, so once their box comes up shorter
+   than the text needs, the tails of g/j/p/y get sheared off flat. The
+   larger type set above is enough to trigger it inside a card whose
+   height is fixed. Pin the line box and give the clip a pixel of slack. */
+#threadTree[rows="thread-card"] .card-container :is(.sender, .subject) {
+	line-height: 1.5 !important;
+	padding-block: 1px !important;
 }
 
 & .card-container .sender {
