@@ -1255,6 +1255,13 @@ global-search-bar {
 }
 
 .search-button-icon {
+	/* The Tabler search glyph is drawn on a 24px artboard where Thunderbird's
+	   own icon was 16px, so the img renders oversized: it overflows the search
+	   button's box and drops the glass's handle onto the field's bottom
+	   border. Pin it to the 16px every other icon in the chrome uses, and let
+	   the button's own centring place it. */
+	width: 16px !important;
+	height: 16px !important;
 	margin-right: 5px !important;
 }
 
