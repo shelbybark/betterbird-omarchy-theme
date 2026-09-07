@@ -34,7 +34,7 @@
 	   color to *fill* something with: a big pale button forces the
 	   auto-contrast text to land on black. This is the same hue taken the
 	   other way for solid fills, deep enough that light text sits on it. */
-	--omarchy-accent-solid: color-mix(in srgb, var(--omarchy-accent-raw) 72%, black);
+	--omarchy-accent-solid: color-mix(in srgb, var(--omarchy-accent-raw) 62%, black);
 }
 
 /* Native color variables that a lot of UI is funneled through - overriding
