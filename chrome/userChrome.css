@@ -1050,8 +1050,24 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 }
 
 .message-header-view-button .toolbarbutton-text {
+	/* Was a flat 8px all round, which made the button strip taller than it
+	   needs to be. Trim the vertical only. */
+	padding: 5px 8px !important;
 	padding-inline-start: 6px !important;
-	padding: 8px !important;
+}
+
+/* Message header, split into two bands: the action buttons keep the
+   message pane's own (darker) tone, and the sender/recipient/subject block
+   below is lifted a step so the two read as separate areas. Giving the
+   toolbox a full flex basis makes its band span the width rather than just
+   sitting behind the buttons. */
+#messageHeader {
+	background-color: #ffffff !important;
+}
+
+#header-view-toolbox {
+	background-color: #f1f0f0 !important;
+	flex-basis: 100% !important;
 }
 
 .icons-beside-text,
@@ -1432,6 +1448,14 @@ global-search-bar {
 
 	#status-bar {
 		background-color: var(--omarchy-bg-3, #262629) !important;
+	}
+
+	#messageHeader {
+		background-color: var(--omarchy-bg-3, #262629) !important;
+	}
+
+	#header-view-toolbox {
+		background-color: var(--omarchy-bg-2, #1e1e2e) !important;
 	}
 
 	/* Only shows through gaps; matches the folder pane, which is what sits
