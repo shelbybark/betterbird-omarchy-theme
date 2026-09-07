@@ -266,6 +266,16 @@
 	color: #fff0 !important;
 }
 
+/* Movemail accounts have no list-style-image rule at all natively, so the
+   entry under Add Account renders with no icon. --icon-movemail is emitted
+   by the theme-sync hook purely for this (Thunderbird has no such token of
+   its own), pointing at the same inbox glyph the folder tree uses. */
+#appmenu_newMovemailAccountMenuItem,
+#newMovemailAccountMenuItem {
+	list-style-image: var(--icon-movemail) !important;
+}
+
+
 /* The two menu buttons - "Spaces Menu" (stands in for the spaces toolbar
    when it's collapsed) and Betterbird's hamburger. Both natively draw
    their icon through list-style-image, which can't be recolored from CSS
