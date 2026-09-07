@@ -623,6 +623,20 @@ ol[role="tree"] .container .twisty {
 	border-bottom: 0px !important;
 }
 
+/* This row is a label for the list below it, not content in its own right,
+   so it sits back rather than competing at full-strength white. */
+#threadPaneFolderName,
+#threadPaneHeaderBar .thread-pane-count-info,
+#threadPaneQuickFilterButton,
+#threadPaneDisplayButton {
+	opacity: 0.72;
+}
+
+#threadPaneQuickFilterButton:hover,
+#threadPaneDisplayButton:hover {
+	opacity: 1;
+}
+
 /* Filter and display button icons */
 #threadPaneQuickFilterButton {
 	background-image: url("Icons/filter.svg") !important;
@@ -1070,6 +1084,14 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 	   needs to be. Trim the vertical only. */
 	padding: 5px 8px !important;
 	padding-inline-start: 6px !important;
+	/* Full-strength white made the labels louder than the icons beside
+	   them; they come back to full on hover. */
+	opacity: 0.72 !important;
+}
+
+#messageHeader .toolbarbutton-1.message-header-view-button:hover .toolbarbutton-text,
+#messageHeader .toolbarbutton-1.message-header-view-button[open] .toolbarbutton-text {
+	opacity: 1 !important;
 }
 
 /* Message header, split into two bands: the action buttons keep the
