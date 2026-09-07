@@ -68,9 +68,16 @@ This theme is built for the Cards message layout — Settings → Layout with
   in `git status` after switching themes; that's expected.
 - `chrome/omarchy-theme.css` is generated and gitignored.
 
-## Credits
+## License
 
-- [FluentBird](https://github.com/dannyking/fluentbird) — Danny King (MIT), the
-  original theme this forked from. Its license and README are kept in
-  `chrome/`.
-- [Tabler Icons](https://tabler.io/icons) — MIT
+MIT — see [`LICENSE`](LICENSE).
+
+This repo bundles two other MIT-licensed works, each with its own notice kept
+alongside the files it covers:
+
+| Component | Notice |
+| --- | --- |
+| [FluentBird](https://github.com/dannyking/fluentbird) by Danny King — the theme this forked from | [`chrome/LICENSE`](chrome/LICENSE) |
+| [Tabler Icons](https://tabler.io/icons) by Paweł Kuna — the `chrome/Icons/tb-*.svg` set | [`chrome/Icons/LICENSE`](chrome/Icons/LICENSE) |
+
+FluentBird's original README is kept at `chrome/README.md`.
