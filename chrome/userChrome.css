@@ -670,6 +670,16 @@ tr.children .thread-card-button:has(.thread-replies[data-l10n-id]) ~ .thread-car
 	align-self: end !important;
 }
 
+/* Centre the sender/subject pair in whatever height the card gets. Both
+   rows size to their own content, so any height left over used to collect
+   entirely at the bottom - which at the tighter densities left the sender
+   jammed against the top edge of the card and a visible gap under the
+   subject. Splitting it evenly keeps the pair optically centred at every
+   density instead of tuning padding per density. */
+#threadTree[rows="thread-card"] .card-container .thread-card-column {
+	justify-content: center !important;
+}
+
 /* Card subject text */
 .thread-card-subject-container {
 	color: #606060;
