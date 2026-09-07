@@ -1042,6 +1042,19 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 	background-color: #8785a3 !important;
 }
 
+/* Message body light/dark toggle. Natively this fills with the full
+   accent when on, which made it the loudest thing in the header. Mute it
+   to the same tint an unread row gets in the message list. */
+#disableDarkReader:checked {
+	background-color: color-mix(in srgb, var(--omarchy-accent) 30%, transparent) !important;
+	border-color: color-mix(in srgb, var(--omarchy-accent) 45%, transparent) !important;
+}
+
+#disableDarkReader:checked:is(:hover, :active) {
+	background-color: color-mix(in srgb, var(--omarchy-accent) 42%, transparent) !important;
+	border-color: color-mix(in srgb, var(--omarchy-accent) 55%, transparent) !important;
+}
+
 
 /* =====================================================
    SEARCH BAR
@@ -1270,6 +1283,17 @@ global-search-bar {
 	/* Unread card tint needs more opacity to read against dark backgrounds */
 	#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"]:not(.selected) .card-container {
 		background-color: color-mix(in srgb, var(--omarchy-accent) 38%, transparent) !important;
+	}
+
+	/* Same tint as the unread row above. */
+	#disableDarkReader:checked {
+		background-color: color-mix(in srgb, var(--omarchy-accent) 38%, transparent) !important;
+		border-color: color-mix(in srgb, var(--omarchy-accent) 52%, transparent) !important;
+	}
+
+	#disableDarkReader:checked:is(:hover, :active) {
+		background-color: color-mix(in srgb, var(--omarchy-accent) 50%, transparent) !important;
+		border-color: color-mix(in srgb, var(--omarchy-accent) 62%, transparent) !important;
 	}
 	
 	#placeholderNoMessages::before {
