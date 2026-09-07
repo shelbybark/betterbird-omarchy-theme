@@ -1023,21 +1023,37 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 	margin-right: -5px;
 }
 
-/* Borders on message header buttons */
-#messageHeader:not(.message-header-buttons-only-icons) .toolbarbutton-1.message-header-view-button:not([is="toolbarbutton-menu-button"]) {
-	border-color: #ececee !important;
-}
-
-#hdrReplyAllButton, #hdrReplyListButton {
+/* Message action bar: a flat toolbar rather than a row of chips. The
+   inherited FluentBird styling gave every button its own background and
+   border, which read as segmented controls floating in a gutter once the
+   header gained its two bands - and fought the borderless treatment used
+   for the spaces rail, hamburger and Get Messages. Background and border
+   come off; hover alone marks the target. */
+#messageHeader .toolbarbutton-1.message-header-view-button,
+#messageHeader .toolbarbutton-1.message-header-view-button > .toolbarbutton-menubutton-button,
+#messageHeader .toolbarbutton-1.message-header-view-button > .toolbarbutton-menubutton-dropmarker,
+#hdrReplyAllButton,
+#hdrReplyListButton {
+	background-color: transparent !important;
+	background-image: none !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
 	border-radius: var(--button-border-radius) !important;
 }
 
-#hdrReplyAllButton .toolbarbutton-menubutton-button,
-#hdrReplyAllButton .toolbarbutton-menubutton-dropmarker,
-#hdrReplyListButton .toolbarbutton-menubutton-button,
-#hdrReplyListButton .toolbarbutton-menubutton-dropmarker,
-#hdrReplyListButton {
-	border-color: #ececee !important;
+#messageHeader .toolbarbutton-1.message-header-view-button:not([disabled]):is(:hover, [open]),
+#messageHeader .toolbarbutton-1.message-header-view-button:not([disabled]):is(:hover, [open]) > .toolbarbutton-menubutton-button,
+#messageHeader .toolbarbutton-1.message-header-view-button > .toolbarbutton-menubutton-button:not([disabled]):hover,
+#messageHeader .toolbarbutton-1.message-header-view-button > .toolbarbutton-menubutton-dropmarker:not([disabled]):hover {
+	background-color: color-mix(in srgb, currentColor 14%, transparent) !important;
+	border-color: transparent !important;
+}
+
+/* Line the buttons up with the sender name and subject below, instead of
+   trailing off to the right and leaving the band empty on the left. */
+#header-view-toolbox,
+#header-view-toolbar {
+	justify-content: flex-start !important;
 }
 
 #hdrReplyListButton .toolbarbutton-menubutton-button,
@@ -1526,18 +1542,6 @@ global-search-bar {
 
 	[is="tree-view-table-body"] .card-layout.selected.current .card-container :is(.sender, .subject) {
 		color: color-mix(in srgb, white 85%, var(--omarchy-accent) 15%) !important;
-	}
-
-	/* Message header button borders */
-	#messageHeader:not(.message-header-buttons-only-icons) .toolbarbutton-1.message-header-view-button:not([is="toolbarbutton-menu-button"]) {
-		border-color: #1f1f1f !important;
-	}
-
-	#hdrReplyAllButton .toolbarbutton-menubutton-button,
-	#hdrReplyAllButton .toolbarbutton-menubutton-dropmarker,
-	#hdrReplyListButton .toolbarbutton-menubutton-button,
-	#hdrReplyListButton .toolbarbutton-menubutton-dropmarker {
-		border-color: #1f1f1f !important;
 	}
 
 	/* Filter and display button icons — dark variants */
