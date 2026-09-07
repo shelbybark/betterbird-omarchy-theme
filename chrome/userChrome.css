@@ -266,6 +266,40 @@
 	color: #fff0 !important;
 }
 
+/* The checked density button fills with --button-primary-background-color
+   (our accent) and flips its text to the auto-contrast color. These icons
+   carry the accent baked into the SVG, so the selected one disappeared
+   into its own background. Drawing them as masks instead lets the icon
+   follow the button's text color, so it inverts along with the label. */
+#appmenu_uiDensityCompact > .toolbarbutton-icon,
+#appmenu_uiDensityNormal > .toolbarbutton-icon,
+#appmenu_uiDensityTouch > .toolbarbutton-icon {
+	list-style-image: none !important;
+	mask-repeat: no-repeat !important;
+	mask-position: center !important;
+	mask-size: 16px 16px !important;
+	background-color: var(--omarchy-accent) !important;
+}
+
+#appmenu_uiDensityCompact > .toolbarbutton-icon {
+	mask-image: url("Icons/tb-density-compact.svg") !important;
+}
+
+#appmenu_uiDensityNormal > .toolbarbutton-icon {
+	mask-image: url("Icons/tb-density-default.svg") !important;
+}
+
+#appmenu_uiDensityTouch > .toolbarbutton-icon {
+	mask-image: url("Icons/tb-density-relaxed.svg") !important;
+}
+
+#appmenu_uiDensityCompact[checked] > .toolbarbutton-icon,
+#appmenu_uiDensityNormal[checked] > .toolbarbutton-icon,
+#appmenu_uiDensityTouch[checked] > .toolbarbutton-icon {
+	background-color: var(--button-primary-text-color) !important;
+}
+
+
 /* Movemail accounts have no list-style-image rule at all natively, so the
    entry under Add Account renders with no icon. --icon-movemail is emitted
    by the theme-sync hook purely for this (Thunderbird has no such token of
