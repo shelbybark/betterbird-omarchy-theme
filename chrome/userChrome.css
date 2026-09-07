@@ -119,6 +119,18 @@
 	margin-bottom: 8px !important;
 }
 
+/* Status bar along the bottom. Natively --layout-background-1, which left
+   it reading as a black strip under the lighter chrome; match the top bar
+   instead so the window is framed the same top and bottom. Its contents
+   are peripheral, so they sit back a bit. */
+#status-bar {
+	background-color: #f1f0f0 !important;
+}
+
+#status-bar > * {
+	opacity: 0.6 !important;
+}
+
 /* Fallback background for the window body itself, so any thin gap between
    panels (e.g. around the fixed-position spaces toolbar) reveals this
    instead of an unstyled native background. */
@@ -253,6 +265,59 @@
 .settings-btn-container:hover #settingsButton {
 	color: #fff0 !important;
 }
+
+/* The two menu buttons - "Spaces Menu" (stands in for the spaces toolbar
+   when it's collapsed) and Betterbird's hamburger. Both natively draw
+   their icon through list-style-image, which can't be recolored from CSS
+   (see the --icon-* note at the top of this file), and both get a padded
+   background+border on hover that's noticeably larger than the icon.
+
+   Drawing the icon on a ::before with a mask instead makes the color
+   CSS-controllable, so the hover state can just brighten the icon to
+   white and drop the background entirely. */
+#spacesPinnedButton .toolbarbutton-icon,
+#button-appmenu .toolbarbutton-icon {
+	display: none !important;
+}
+
+#spacesPinnedButton::before,
+#button-appmenu::before {
+	content: "" !important;
+	display: block !important;
+	inline-size: 20px !important;
+	block-size: 20px !important;
+	mask-repeat: no-repeat !important;
+	mask-position: center !important;
+	mask-size: 20px 20px !important;
+	background-color: var(--omarchy-accent) !important;
+}
+
+#spacesPinnedButton::before {
+	mask-image: url("Icons/tb-spaces-menu.svg") !important;
+}
+
+#button-appmenu::before {
+	mask-image: url("Icons/tb-menu.svg") !important;
+}
+
+#spacesPinnedButton,
+#spacesPinnedButton:hover,
+#spacesPinnedButton[open],
+#button-appmenu,
+#button-appmenu:hover,
+#button-appmenu[open] {
+	background-color: transparent !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+#spacesPinnedButton:hover::before,
+#spacesPinnedButton[open]::before,
+#button-appmenu:hover::before,
+#button-appmenu[open]::before {
+	background-color: #ffffff !important;
+}
+
 
 /* Get Messages: same pseudo-element treatment as the spaces toolbar, so
    the button keeps its own hover background instead of having it clipped
@@ -1319,6 +1384,10 @@ global-search-bar {
 	}
 
 	#tabs-toolbar {
+		background-color: var(--omarchy-bg-3, #262629) !important;
+	}
+
+	#status-bar {
 		background-color: var(--omarchy-bg-3, #262629) !important;
 	}
 

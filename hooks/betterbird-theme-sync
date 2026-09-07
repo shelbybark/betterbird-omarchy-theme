@@ -94,20 +94,20 @@ LIGHTER_BACKGROUND=$(toml_color lighter_background)
 # only way to keep them in sync with the theme is to bake the color
 # directly into the SVG files whenever the theme changes.
 if [[ -d "$ICONS_DIR" ]]; then
-	DIM_ACCENT=$(python3 - "$ACCENT" <<'PY'
+	ICON_COLOR=$(python3 - "$ACCENT" <<'PY'
 import sys
 hex_color = sys.argv[1].lstrip('#')
 r, g, b = (int(hex_color[i:i+2], 16) for i in (0, 2, 4))
-# 55% accent / 45% black: a dimmer, muted version, distinct from the
-# brighter --omarchy-accent used for buttons and icons elsewhere.
-r, g, b = (round(c * 0.55) for c in (r, g, b))
+# Mirrors --omarchy-accent in userChrome.css - color-mix(accent 70%, white)
+# - so these baked-in icons match the CSS-colored ones elsewhere.
+r, g, b = (round(c * 0.7 + 255 * 0.3) for c in (r, g, b))
 print(f"#{r:02x}{g:02x}{b:02x}")
 PY
 	)
-	if [[ "$DIM_ACCENT" =~ ^#[0-9a-fA-F]{6}$ ]]; then
+	if [[ "$ICON_COLOR" =~ ^#[0-9a-fA-F]{6}$ ]]; then
 		for icon in tb-mail tb-contacts tb-calendar tb-tasks tb-chat tb-settings tb-collapse tb-spaces-menu; do
 			icon_file="$ICONS_DIR/$icon.svg"
-			[[ -f "$icon_file" ]] && sed -i -E "s/stroke=\"#[0-9a-fA-F]{6}\"/stroke=\"$DIM_ACCENT\"/" "$icon_file"
+			[[ -f "$icon_file" ]] && sed -i -E "s/stroke=\"#[0-9a-fA-F]{6}\"/stroke=\"$ICON_COLOR\"/" "$icon_file"
 		done
 	fi
 fi
