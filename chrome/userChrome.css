@@ -970,90 +970,76 @@ tree-view[data-show-grouped-by-sort="true"] tr.card-layout[data-properties~="dum
 	left: 6px;
 	top: 50%;
 	transform: translateY(-50%);
-	mask-image: url("Icons/more.svg") !important;
+	mask-image: url("Icons/tb-more.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: contain !important;
-	background-color: #5aa4ef !important;
+	background-color: var(--omarchy-accent) !important;
 	pointer-events: none;
 }
 
-/* Custom masked icons for each header action button */
+/* Custom masked icons for each header action button. Same split as the
+   folder tree: generic actions take the accent, Spam and Trash keep their
+   own colors so they stay scannable as the destructive ones. */
 #hdrReplyButton .toolbarbutton-icon,
-#hdrReplyToSenderButton .toolbarbutton-icon {
+#hdrReplyToSenderButton .toolbarbutton-icon,
+#hdrSmartReplyButton .toolbarbutton-icon,
+#hdrDummyReplyButton .toolbarbutton-icon,
+#hdrReplyAllButton .toolbarbutton-icon,
+#hdrReplySubButton .toolbarbutton-icon,
+#hdrReplyListButton .toolbarbutton-icon,
+#hdrFollowupButton .toolbarbutton-icon,
+#hdrForwardButton .toolbarbutton-icon,
+#hdrArchiveButton .toolbarbutton-icon,
+#hdrJunkButton .toolbarbutton-icon,
+#hdrTrashButton .toolbarbutton-icon,
+#showCustomHeaders .toolbarbutton-icon {
 	list-style-image: none !important;
-	mask-image: url("Icons/reply.svg") !important;
 	mask-repeat: no-repeat !important;
 	mask-size: 16px 16px !important;
 	mask-position: center !important;
-	background-color: #b566bf !important;
+	background-color: var(--omarchy-accent) !important;
 	width: 16px !important;
 	height: 16px !important;
 }
 
-#hdrReplyAllButton .toolbarbutton-icon {
-	list-style-image: none !important;
-	mask-image: url("Icons/reply-all.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #b566bf !important;
-	width: 16px !important;
-	height: 16px !important;
+#hdrReplyButton .toolbarbutton-icon,
+#hdrReplyToSenderButton .toolbarbutton-icon,
+#hdrSmartReplyButton .toolbarbutton-icon,
+#hdrDummyReplyButton .toolbarbutton-icon {
+	mask-image: url("Icons/tb-reply.svg") !important;
 }
 
-#hdrReplyListButton .toolbarbutton-icon {
-	list-style-image: none !important;
-	mask-image: url("Icons/list-reply.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #1e8bcd !important;
-	width: 16px !important;
-	height: 16px !important;
+#hdrReplyAllButton .toolbarbutton-icon,
+#hdrReplySubButton .toolbarbutton-icon {
+	mask-image: url("Icons/tb-reply-all.svg") !important;
+}
+
+#hdrReplyListButton .toolbarbutton-icon,
+#hdrFollowupButton .toolbarbutton-icon {
+	mask-image: url("Icons/tb-reply-list.svg") !important;
 }
 
 #hdrForwardButton .toolbarbutton-icon {
-	list-style-image: none !important;
-	mask-image: url("Icons/forward.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #1e8bcd !important;
-	width: 16px !important;
-	height: 16px !important;
+	mask-image: url("Icons/tb-forward.svg") !important;
+}
+
+/* Betterbird's "Headers" toggle sits in the same row. */
+#showCustomHeaders .toolbarbutton-icon {
+	mask-image: url("Icons/tb-headers.svg") !important;
 }
 
 #hdrArchiveButton .toolbarbutton-icon {
-	list-style-image: none !important;
-	mask-image: url("Icons/archive.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #8785a3 !important;
-	width: 16px !important;
-	height: 16px !important;
+	mask-image: url("Icons/tb-archive.svg") !important;
 }
 
 #hdrJunkButton .toolbarbutton-icon {
-	list-style-image: none !important;
-	mask-image: url("Icons/junk.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
-	background-color: #e16060 !important;
-	width: 16px !important;
-	height: 16px !important;
+	mask-image: url("Icons/tb-junk.svg") !important;
+	background-color: #df4646 !important;
 }
 
 #hdrTrashButton .toolbarbutton-icon {
-	list-style-image: none !important;
-	mask-image: url("Icons/trash.svg") !important;
-	mask-repeat: no-repeat !important;
-	mask-size: 16px 16px !important;
-	mask-position: center !important;
+	mask-image: url("Icons/tb-trash.svg") !important;
 	background-color: #8785a3 !important;
-	width: 16px !important;
-	height: 16px !important;
 }
 
 
