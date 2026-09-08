@@ -1340,6 +1340,12 @@ global-search-bar {
 	width: 16px !important;
 	height: 16px !important;
 	background-color: var(--omarchy-accent) !important;
+	/* These glyphs come off a 24px artboard scaled to 16, so they fill their
+	   box edge to edge where Thunderbird's own 16px icons carried a little
+	   internal padding. That left barely 2px between icon and label. Put the
+	   breathing room back on the icon rather than as text padding, so buttons
+	   without an icon aren't indented too. */
+	margin-inline-end: 5px !important;
 }
 
 #button-send .toolbarbutton-icon { mask-image: url("Icons/tb-sent.svg") !important; }
