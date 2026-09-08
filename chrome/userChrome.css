@@ -1267,6 +1267,108 @@ global-search-bar {
 
 
 /* =====================================================
+   COMPOSE WINDOW
+   =====================================================
+
+   messengercompose.xhtml is its own chrome window, and userChrome.css
+   does reach it, so the :root palette above already carries across - the
+   toolbars were picking up bg-2/bg-3 on their own. What it does not
+   inherit is the rest of the main window's chrome: the toolbar still had
+   Thunderbird's own icons and the boxed button look flattened elsewhere.
+
+   The editor canvas itself is deliberately left alone. It is a content
+   document rather than chrome, and restyling it would change how the
+   composed message looks to whoever receives it. */
+
+/* Background tiers, mirroring the main window: top chrome on bg-3, the
+   editing surfaces below it on bg-2. The status bar needs no rule - it
+   shares #status-bar with the main window and is already covered. */
+#compose-toolbox,
+#compose-toolbar-menubar2,
+#composeToolbar2 {
+	background-color: var(--omarchy-bg-3) !important;
+	background-image: none !important;
+	border: none !important;
+}
+
+#MsgHeadersToolbar,
+#FormatToolbox,
+#FormatToolbar {
+	background-color: var(--omarchy-bg-2) !important;
+	background-image: none !important;
+	border: none !important;
+}
+
+/* Subject and address fields default to the system Field colour, which
+   sits outside the palette. Tie them to it. */
+#msgSubject,
+.address-container {
+	background-color: var(--omarchy-bg-3) !important;
+	border-color: color-mix(in srgb, var(--omarchy-bg-3) 70%, white) !important;
+}
+
+/* Flat toolbar buttons, the same treatment as the message action bar:
+   no chip background or border until hover. */
+#composeToolbar2 toolbarbutton {
+	background-color: transparent !important;
+	background-image: none !important;
+	border-color: transparent !important;
+	box-shadow: none !important;
+	border-radius: var(--button-border-radius) !important;
+}
+
+#composeToolbar2 toolbarbutton:not([disabled]):hover {
+	background-color: color-mix(in srgb, currentColor 14%, transparent) !important;
+	border-color: transparent !important;
+}
+
+/* Tabler icons for the toolbar. Drawn as masks so the colour comes from
+   CSS rather than a stroke baked into the file - that keeps these out of
+   the hook's icon rewriting, so they don't churn on every theme switch.
+   Listed per button rather than blanket-matching .toolbarbutton-icon, so
+   the dropdown markers keep their native arrows. */
+#button-send .toolbarbutton-icon,
+#spellingButton .toolbarbutton-icon,
+#button-save .toolbarbutton-icon,
+#button-contacts .toolbarbutton-icon,
+#button-attach .toolbarbutton-icon,
+#button-encryption .toolbarbutton-icon {
+	list-style-image: none !important;
+	mask-repeat: no-repeat !important;
+	mask-position: center !important;
+	mask-size: 16px 16px !important;
+	width: 16px !important;
+	height: 16px !important;
+	background-color: var(--omarchy-accent) !important;
+}
+
+#button-send .toolbarbutton-icon { mask-image: url("Icons/tb-sent.svg") !important; }
+#spellingButton .toolbarbutton-icon { mask-image: url("Icons/tb-spellcheck.svg") !important; }
+#button-save .toolbarbutton-icon { mask-image: url("Icons/tb-download.svg") !important; }
+#button-contacts .toolbarbutton-icon { mask-image: url("Icons/tb-contacts.svg") !important; }
+#button-attach .toolbarbutton-icon { mask-image: url("Icons/tb-paperclip.svg") !important; }
+#button-encryption .toolbarbutton-icon { mask-image: url("Icons/tb-lock-open.svg") !important; }
+#button-encryption[checked] .toolbarbutton-icon { mask-image: url("Icons/tb-lock.svg") !important; }
+
+/* Send is the primary action here, so it gets the solid accent fill the
+   New Message button uses, with the icon flipped to the auto-contrast
+   colour so it stays legible on that fill. Only while it's live: Send is
+   disabled until there's a recipient, and a filled button that does
+   nothing reads as the wrong affordance. */
+#button-send:not([disabled]) {
+	background-color: var(--omarchy-accent-solid) !important;
+	color: var(--button-primary-text-color) !important;
+}
+
+#button-send:not([disabled]):hover {
+	background-color: color-mix(in srgb, var(--omarchy-accent-solid) 85%, black) !important;
+}
+
+#button-send:not([disabled]) .toolbarbutton-icon {
+	background-color: var(--button-primary-text-color) !important;
+}
+
+/* =====================================================
    ADDRESS BOOK PANE
    ===================================================== */
 
