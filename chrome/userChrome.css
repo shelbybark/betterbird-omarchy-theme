@@ -647,10 +647,49 @@ ol[role="tree"] .container .twisty {
 	background-image: url("Icons/list.svg") !important;
 }
 
-/* Hide thread reply count controls */
-button .replies-icon,
-button .thread-replies {
+/* Thread expander on a thread's top card. Natively this is a bordered
+   button holding a replies icon, the reply count and a chevron, with a
+   green dot pinned to its corner when the thread has unread replies.
+   Hiding the icon and count used to leave just the chevron rattling around
+   inside the border with the dot on top - which read as a stray diamond.
+   Keep the count (it says how big the thread is before you open it), drop
+   the icon, border and dot, and set the rest as a small accent chip:
+   "3 ›" collapsed, "3 ⌄" expanded. Unread state still comes through as a
+   stronger tint. */
+#threadTree[rows="thread-card"] .children button.twisty.thread-card-button {
+	border: none !important;
+	border-radius: 999px !important;
+	background-color: color-mix(in srgb, var(--omarchy-accent) 14%, transparent) !important;
+	color: var(--omarchy-accent) !important;
+	padding: 1px 4px 1px 7px !important;
+	gap: 2px !important;
+	font-size: 0.8rem !important;
+	font-weight: 600 !important;
+	opacity: 1 !important;
+}
+
+#threadTree[rows="thread-card"] .children button.twisty.thread-card-button:hover,
+#threadTree[rows="thread-card"] .children[data-properties~="hasUnread"] button.twisty.thread-card-button {
+	background-color: color-mix(in srgb, var(--omarchy-accent) 28%, transparent) !important;
+}
+
+#threadTree[rows="thread-card"] .children button.twisty.thread-card-button::before,
+#threadTree[rows="thread-card"] .children button.twisty.thread-card-button .replies-icon {
 	display: none !important;
+}
+
+#threadTree[rows="thread-card"] .children button.twisty.thread-card-button .thread-replies {
+	display: inline !important;
+	margin: 0 !important;
+	color: inherit !important;
+}
+
+#threadTree[rows="thread-card"] .children button.twisty.thread-card-button .twisty-icon {
+	-moz-context-properties: fill, stroke;
+	fill: currentColor;
+	stroke: currentColor;
+	width: 12px !important;
+	height: 12px !important;
 }
 
 /* Subject indent for child rows with replies */
@@ -814,9 +853,16 @@ tr.table-layout.selected.current {
 	color: var(--omarchy-accent) !important;
 }
 
-/* Twisty button position fix */
-.button.button-flat.button-reset.twisty.thread-card-button {
-	margin-top: -38px !important;
+/* Replies under an expanded thread hang off a connector line with a small
+   circle per message. Natively that's a grey dashed line and hollow grey
+   circles; tie both to the accent and make the line solid so the thread
+   reads as one unit against the rest of the list. */
+#threadTree[rows="thread-card"] {
+	--thread-line-color: color-mix(in srgb, var(--omarchy-accent) 45%, transparent);
+}
+
+#threadTree[rows="thread-card"] .card-layout[data-properties~="thread-children"] td::before {
+	border-inline-start-style: solid !important;
 }
 
 .thread-card-icon-info {
