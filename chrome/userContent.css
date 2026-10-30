@@ -1,0 +1,193 @@
+/* =====================================================
+   userContent.css
+   userChrome.css only reaches chrome documents. A few of Thunderbird's own
+   pages are loaded into type="content" browsers instead, so they never see
+   it and need their rules here. Everything below is scoped by URL so it
+   can't leak into web content or message bodies.
+   ===================================================== */
+
+/* Same generated palette userChrome.css uses (--omarchy-accent-raw,
+   --omarchy-bg-0..3). @import has to come before any other rule. */
+@import url("omarchy-theme.css");
+
+
+/* =====================================================
+   THREAD SUMMARY (collapsed thread / multi-selection)
+   Selecting a collapsed thread, or several messages, swaps the reading
+   pane for this summary page. Natively it's one row of heading with the
+   Archive/Delete buttons pushed to the far end as boxed chips, a list of
+   plain rows split by grey rules, and a green dot for unread. This brings
+   it in line with the reading pane and the message cards beside it.
+   ===================================================== */
+
+@-moz-document url("chrome://messenger/content/multimessageview.xhtml") {
+
+	:root {
+		--omarchy-accent: color-mix(in srgb, var(--omarchy-accent-raw) 70%, white);
+
+		/* Band and card tones, matching the message header in userChrome.css:
+		   buttons on the darker band, heading lifted a step, cards one step
+		   up again from the pane behind them. */
+		--summary-toolbox-background: #f1f0f0;
+		--summary-heading-background: #ffffff;
+		--summary-pane-background: var(--layout-background-1);
+		--summary-card-background: var(--layout-background-0);
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--summary-toolbox-background: var(--omarchy-bg-2, #1e1e2e);
+			--summary-heading-background: var(--omarchy-bg-3, #262629);
+			--summary-pane-background: var(--omarchy-bg-2, #27272a);
+			--summary-card-background: var(--omarchy-bg-3, #18181b);
+		}
+	}
+
+	body {
+		background-color: var(--summary-pane-background) !important;
+	}
+
+	/* Two bands, as on a single message: the action buttons on top, the
+	   thread's subject and count below. */
+	#headingWrapper {
+		flex-direction: column !important;
+		align-items: stretch !important;
+		gap: 0 !important;
+		padding: 0 !important;
+		border-block-end: none !important;
+		background-color: var(--summary-heading-background) !important;
+	}
+
+	#header-view-toolbox {
+		padding: 4px 9px !important;
+		background-color: var(--summary-toolbox-background) !important;
+	}
+
+	#header-view-toolbar {
+		justify-content: flex-start !important;
+	}
+
+	#heading {
+		padding: 10px 18px 12px !important;
+	}
+
+	#summaryTitle {
+		font-size: 1.4rem !important;
+		font-weight: 600 !important;
+	}
+
+	#summarySubtitle {
+		opacity: 0.6;
+	}
+
+	/* Flat buttons, matching the message action bar. */
+	.toolbarbutton-1.message-header-view-button {
+		background-color: transparent !important;
+		background-image: none !important;
+		border-color: transparent !important;
+		box-shadow: none !important;
+		border-radius: var(--button-border-radius) !important;
+	}
+
+	.toolbarbutton-1.message-header-view-button:not([disabled]):hover {
+		background-color: color-mix(in srgb, currentColor 14%, transparent) !important;
+	}
+
+	.message-header-view-button .toolbarbutton-text {
+		padding: 5px 8px !important;
+		padding-inline-start: 6px !important;
+		opacity: 0.72 !important;
+	}
+
+	.message-header-view-button:hover .toolbarbutton-text {
+		opacity: 1 !important;
+	}
+
+	/* Same masked icons as the message header's Archive and Delete. */
+	#hdrArchiveButton .toolbarbutton-icon,
+	#hdrTrashButton .toolbarbutton-icon {
+		list-style-image: none !important;
+		mask-repeat: no-repeat !important;
+		mask-size: 16px 16px !important;
+		mask-position: center !important;
+		width: 16px !important;
+		height: 16px !important;
+	}
+
+	#hdrArchiveButton .toolbarbutton-icon {
+		mask-image: url("Icons/tb-archive.svg") !important;
+		background-color: var(--omarchy-accent) !important;
+	}
+
+	#hdrTrashButton .toolbarbutton-icon {
+		mask-image: url("Icons/tb-trash.svg") !important;
+		background-color: #8785a3 !important;
+	}
+
+	/* Each message as a card, like the list beside it. */
+	#messageList > li {
+		margin-block-end: 6px !important;
+		padding: 8px 12px 10px 14px !important;
+		border: none !important;
+		border-radius: var(--button-border-radius, 6px) !important;
+		background-color: var(--summary-card-background) !important;
+	}
+
+	/* Unread: the same accent tint, edge bar and bold text the list uses,
+	   in place of the green dot. */
+	#messageList > li.unread {
+		background-color: color-mix(in srgb, var(--omarchy-accent) 30%, transparent) !important;
+		box-shadow: inset 4px 0 0 0 var(--omarchy-accent) !important;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		#messageList > li.unread {
+			background-color: color-mix(in srgb, var(--omarchy-accent) 38%, transparent) !important;
+		}
+	}
+
+	#messageList > li.unread::before {
+		display: none !important;
+	}
+
+	#messageList .item-header {
+		padding-block: 0 4px !important;
+	}
+
+	/* Sender (or subject, for a multi-selection) set like the card's sender. */
+	#messageList .item-header .primary {
+		font-size: 1.15rem !important;
+		font-weight: 500 !important;
+	}
+
+	#messageList > li.unread .item-header .primary {
+		font-weight: 700 !important;
+	}
+
+	/* Clickable, but an underline on every name read as a page of links. */
+	#messageList .item-header .link:hover {
+		text-decoration: none !important;
+		color: var(--omarchy-accent) !important;
+	}
+
+	#messageList .date,
+	#messageList .count,
+	#messageList .item-header .author:not(.primary) {
+		opacity: 0.72;
+	}
+
+	#messageList .snippet {
+		opacity: 0.8;
+		line-height: 1.45;
+		/* Two lines is enough to recognise a message by; the full snippet
+		   ran to a paragraph and pushed most of the thread off the page. */
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+	}
+
+	#footer .info {
+		opacity: 0.6;
+	}
+}
