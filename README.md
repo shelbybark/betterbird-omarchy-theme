@@ -87,6 +87,28 @@ ships with.
 This theme is built for the Cards message layout — Settings → Layout with
 `mail.threadpane.listview = 0` and `mail.threadpane.cardsview.rowcount = 2`.
 
+## Keyboard shortcuts
+
+Gmail-style single-key shortcuts come from the
+[tbkeys-lite](https://addons.thunderbird.net/addon/tbkeys-lite/) add-on, not
+the theme. Its bindings are kept in
+[`addons/tbkeys-lite.json`](addons/tbkeys-lite.json) so every machine can use
+the same set. tbkeys-lite can't read a file, so paste it into Add-ons
+Manager → tbkeys-lite → Options → main window key bindings, and save.
+
+| Key | Action |
+| --- | --- |
+| `j` / `k` | next / previous message |
+| `o` | open message |
+| `r` / `a` / `f` | reply / reply all / forward |
+| `E` | archive |
+| `#` | delete |
+| `c` | new message |
+| `u` | close message and refresh |
+
+If you change the bindings in the add-on, copy them back into the file so
+the other machines can pick them up.
+
 ## Notes
 
 - **Restarting is required.** Gecko reads `userChrome.css` once at startup and
