@@ -53,6 +53,37 @@ The hook derives the theme directory from its own symlinked location, so
 cloning somewhere other than `~/code` needs no edits. Set
 `BETTERBIRD_CHROME_DIR` if you install it some other way.
 
+### macOS (or anywhere without Omarchy)
+
+With no Omarchy theme to follow, the sync script falls back to a fixed
+palette checked into the repo, [`fixed-colors.toml`](fixed-colors.toml). It
+uses the same keys as an Omarchy theme's `colors.toml`, so you can edit it by
+hand or snapshot your current Omarchy theme into it from the Omarchy machine:
+
+```bash
+hooks/betterbird-theme-sync --save-fixed   # then commit and pull on the Mac
+```
+
+On the Mac (same `toolkit.legacyUserProfileCustomizations.stylesheets` pref):
+
+```bash
+git clone <this repo> ~/code/betterbird-omarchy
+
+# 1. Symlink chrome/ into your Betterbird profile. Find the profile folder
+#    under Help → Troubleshooting Information → Profile Folder. If it
+#    already has a chrome/ folder, move that aside first.
+ln -s ~/code/betterbird-omarchy/chrome "<your-profile-folder>/chrome"
+
+# 2. Generate chrome/omarchy-theme.css from fixed-colors.toml, then restart.
+~/code/betterbird-omarchy/hooks/betterbird-theme-sync
+```
+
+Re-run step 2 after pulling a new `fixed-colors.toml`. The palette's
+background colours only apply in dark mode (light mode keeps the accent on
+light surfaces), so set macOS, or Betterbird's own appearance setting, to
+dark to match the Omarchy machine. The script sticks to the bash 3.2 and BSD tools macOS
+ships with.
+
 This theme is built for the Cards message layout — Settings → Layout with
 `mail.threadpane.listview = 0` and `mail.threadpane.cardsview.rowcount = 2`.
 

@@ -1,0 +1,14 @@
+# Fixed palette for machines without Omarchy (e.g. macOS).
+#
+# hooks/betterbird-theme-sync reads this when there's no active Omarchy theme
+# to follow. Same keys as an Omarchy theme's colors.toml - only these five are
+# used. To replace it with your current Omarchy theme, run on the Omarchy
+# machine:
+#
+#   hooks/betterbird-theme-sync --save-fixed
+
+accent = "#81a1c1"
+background = "#2e3440"
+dark_background = "#222730"
+darker_background = "#191c23"
+lighter_background = "#3b4252"

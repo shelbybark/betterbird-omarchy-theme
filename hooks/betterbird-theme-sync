@@ -6,6 +6,17 @@
 #   ln -s ~/code/betterbird-omarchy/hooks/betterbird-theme-sync \
 #         ~/.config/omarchy/hooks/theme-set.d/betterbird-theme-sync
 #
+# On a machine without Omarchy (e.g. macOS) run it by hand instead. With no
+# active Omarchy theme to follow it falls back to the repo's fixed-colors.toml.
+# Written for the bash 3.2 and BSD tools macOS ships, so no bash 4 features,
+# no `sed -i`, no python.
+#
+# Usage:
+#   betterbird-theme-sync               follow Omarchy, else fixed-colors.toml
+#   betterbird-theme-sync FILE          take colors from FILE instead
+#   betterbird-theme-sync --save-fixed  copy the current Omarchy theme's
+#                                       colors into fixed-colors.toml
+#
 # It reads the resolved theme's colors.toml (a stable path that always
 # points at whatever theme is currently applied) and writes:
 #
@@ -23,15 +34,26 @@
 # location, which works as long as it's symlinked out of the repo (the
 # normal setup above). Override BETTERBIRD_CHROME_DIR if you install it
 # some other way.
-SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
-CHROME_DIR="${BETTERBIRD_CHROME_DIR:-$(dirname "$(dirname "$SCRIPT_PATH")")/chrome}"
+# Resolves symlinks by hand: `readlink -f` only arrived in macOS 12.3.
+resolve_path() {
+	local path="$1" link
+	while link=$(readlink "$path"); do
+		case "$link" in
+			/*) path="$link" ;;
+			*) path="$(dirname "$path")/$link" ;;
+		esac
+	done
+	echo "$(cd "$(dirname "$path")" && pwd -P)/$(basename "$path")"
+}
 
-COLORS_TOML="$HOME/.local/state/omarchy/current/theme/colors.toml"
+SCRIPT_PATH="$(resolve_path "${BASH_SOURCE[0]}")"
+REPO_DIR="$(dirname "$(dirname "$SCRIPT_PATH")")"
+CHROME_DIR="${BETTERBIRD_CHROME_DIR:-$REPO_DIR/chrome}"
+
+OMARCHY_COLORS="$HOME/.local/state/omarchy/current/theme/colors.toml"
+FIXED_COLORS="$REPO_DIR/fixed-colors.toml"
 ICONS_DIR="$CHROME_DIR/Icons"
 OUT_FILE="$CHROME_DIR/omarchy-theme.css"
-
-[[ -f "$COLORS_TOML" ]] || exit 0
-[[ -d "$CHROME_DIR" ]] || exit 0
 
 # Reads a `key = "#hex"` line out of colors.toml. Empty output if missing
 # or not a plain #rrggbb value.
@@ -40,6 +62,46 @@ toml_color() {
 		head -1 |
 		sed -E "s/^$1[[:space:]]*=[[:space:]]*\"(#[0-9a-fA-F]{6})\".*/\1/"
 }
+
+COLOR_KEYS="accent background dark_background darker_background lighter_background"
+
+if [[ "$1" == "--save-fixed" ]]; then
+	COLORS_TOML="$OMARCHY_COLORS"
+	if [[ ! -f "$COLORS_TOML" ]]; then
+		echo "No active Omarchy theme at $COLORS_TOML" >&2
+		exit 1
+	fi
+	{
+		echo "# Fixed palette for machines without Omarchy (e.g. macOS)."
+		echo "#"
+		echo "# hooks/betterbird-theme-sync reads this when there's no active Omarchy theme"
+		echo "# to follow. Same keys as an Omarchy theme's colors.toml - only these five are"
+		echo "# used. To replace it with your current Omarchy theme, run on the Omarchy"
+		echo "# machine:"
+		echo "#"
+		echo "#   hooks/betterbird-theme-sync --save-fixed"
+		echo ""
+		for key in $COLOR_KEYS; do
+			value=$(toml_color "$key")
+			[[ "$value" =~ ^#[0-9a-fA-F]{6}$ ]] && echo "$key = \"$value\""
+		done
+	} > "$FIXED_COLORS"
+	echo "Saved the current Omarchy colors to $FIXED_COLORS"
+	exit 0
+fi
+
+# Colour source: an explicit file, else the active Omarchy theme, else the
+# fixed palette checked into the repo.
+if [[ -n "$1" ]]; then
+	COLORS_TOML="$1"
+elif [[ -f "$OMARCHY_COLORS" ]]; then
+	COLORS_TOML="$OMARCHY_COLORS"
+else
+	COLORS_TOML="$FIXED_COLORS"
+fi
+
+[[ -f "$COLORS_TOML" ]] || exit 0
+[[ -d "$CHROME_DIR" ]] || exit 0
 
 ACCENT=$(toml_color accent)
 BACKGROUND=$(toml_color background)
@@ -123,7 +185,7 @@ movemail:inbox
 	for pair in $ICON_MAP; do
 		var="${pair%%:*}"
 		icon="${pair##*:}"
-		echo "	--icon-$var: url(\"file://$ICONS_DIR/tb-$icon.svg\") !important;"
+		echo "	--icon-$var: url(\"file://${ICONS_DIR// /%20}/tb-$icon.svg\") !important;"
 	done
 	echo "}"
 } > "$OUT_FILE"
@@ -136,23 +198,26 @@ movemail:inbox
 # only way to keep them in sync with the theme is to bake the color
 # directly into the SVG files whenever the theme changes.
 if [[ -d "$ICONS_DIR" ]]; then
-	ICON_COLOR=$(python3 - "$ACCENT" <<'PY'
-import sys
-hex_color = sys.argv[1].lstrip('#')
-r, g, b = (int(hex_color[i:i+2], 16) for i in (0, 2, 4))
-# Mirrors --omarchy-accent in userChrome.css - color-mix(accent 70%, white)
-# - so these baked-in icons match the CSS-colored ones elsewhere.
-r, g, b = (round(c * 0.7 + 255 * 0.3) for c in (r, g, b))
-print(f"#{r:02x}{g:02x}{b:02x}")
-PY
-	)
+	# Mirrors --omarchy-accent in userChrome.css - color-mix(accent 70%,
+	# white) - so these baked-in icons match the CSS-colored ones elsewhere.
+	# Integer maths in tenths, rounding half up.
+	mix_white() {
+		echo $(( (0x$1 * 7 + 255 * 3 + 5) / 10 ))
+	}
+	ICON_COLOR=$(printf "#%02x%02x%02x" \
+		"$(mix_white "${ACCENT:1:2}")" \
+		"$(mix_white "${ACCENT:3:2}")" \
+		"$(mix_white "${ACCENT:5:2}")")
 	if [[ "$ICON_COLOR" =~ ^#[0-9a-fA-F]{6}$ ]]; then
 		for pair in $ICON_MAP; do
 			icon_file="$ICONS_DIR/tb-${pair##*:}.svg"
+			[[ -f "$icon_file" ]] || continue
 			# Freshly downloaded Tabler icons carry stroke="currentColor";
 			# ones we've already baked carry a literal hex. Match either.
-			[[ -f "$icon_file" ]] && sed -i -E \
-				"s/stroke=\"(currentColor|#[0-9a-fA-F]{6})\"/stroke=\"$ICON_COLOR\"/" "$icon_file"
+			# Through a temp file rather than `sed -i`, whose syntax differs
+			# between GNU and BSD sed.
+			sed -E "s/stroke=\"(currentColor|#[0-9a-fA-F]{6})\"/stroke=\"$ICON_COLOR\"/" \
+				"$icon_file" > "$icon_file.tmp" && mv "$icon_file.tmp" "$icon_file"
 		done
 	fi
 fi
