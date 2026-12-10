@@ -13,9 +13,12 @@
 #
 # Usage:
 #   betterbird-theme-sync               follow Omarchy, else fixed-colors.toml
-#   betterbird-theme-sync FILE          take colors from FILE instead
+#   betterbird-theme-sync --colors FILE take colors from FILE instead
 #   betterbird-theme-sync --save-fixed  copy the current Omarchy theme's
 #                                       colors into fixed-colors.toml
+#
+# Any other argument is ignored: omarchy-hook passes the new theme's name,
+# and the colors are read from the resolved theme path below regardless.
 #
 # It reads the resolved theme's colors.toml (a stable path that always
 # points at whatever theme is currently applied) and writes:
@@ -92,8 +95,8 @@ fi
 
 # Colour source: an explicit file, else the active Omarchy theme, else the
 # fixed palette checked into the repo.
-if [[ -n "$1" ]]; then
-	COLORS_TOML="$1"
+if [[ "$1" == "--colors" && -n "$2" ]]; then
+	COLORS_TOML="$2"
 elif [[ -f "$OMARCHY_COLORS" ]]; then
 	COLORS_TOML="$OMARCHY_COLORS"
 else
