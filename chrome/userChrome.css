@@ -1775,8 +1775,13 @@ calendar-minimonth {
 }
 
 /* Header: month and year as plain text with quiet arrows either side,
-   and the jump-to-today button moved to the end instead of leading. */
-calendar-minimonth .minimonth-month-box {
+   and the jump-to-today button moved to the end instead of leading.
+   Targets .minimonth-header, not the .minimonth-month-box class it
+   shares with the read-only title line: a display rule on that class
+   un-hid the title on interactive calendars, doubling "December 2026".
+   And only on interactive ones: read-only calendars hide this header and
+   show the title line instead. */
+calendar-minimonth:not([readonly="true"]) .minimonth-header {
 	display: flex !important;
 	align-items: center;
 	justify-content: space-between;
