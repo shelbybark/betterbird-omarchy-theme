@@ -1733,6 +1733,108 @@ global-search-bar {
 
 
 /* =====================================================
+   MINI MONTH
+   The small month calendar - in the Today Pane, the calendar tab's
+   sidebar and the date pickers. Natively its header is three grey boxes
+   (today, ‹ month ›, ‹ year ›) split by rules, and today and the selected
+   day are marked in Thunderbird's own grey and blue. Almost all of it is
+   driven by its --mm* variables, so most of this just re-points those at
+   the theme. Each accent has a fallback for the few pickers that open in
+   documents without this file's :root variables.
+   ===================================================== */
+
+calendar-minimonth {
+	--mm-accent: var(--omarchy-accent, var(--selected-item-color));
+
+	--mmMainBackground: transparent !important;
+	--mmMainBorderColor: transparent !important;
+	--mmBoxBackground: transparent !important;
+	--mmBoxItemColor: transparent !important;
+
+	--mmDayOtherColor: color-mix(in srgb, currentColor 35%, transparent) !important;
+	--mmDayWeekColor: color-mix(in srgb, currentColor 40%, transparent) !important;
+	--mmDayBorderRadius: 6px !important;
+
+	/* Today: accent number on a faint accent tint. Selected: a stronger
+	   tint. Both borderless - the fill alone says which is which. */
+	--mmDayTodayColor: var(--mm-accent) !important;
+	--mmDayTodayBackground: color-mix(in srgb, var(--mm-accent) 16%, transparent) !important;
+	--mmDayTodayBorderColor: transparent !important;
+	--mmDaySelectedColor: var(--mm-accent) !important;
+	--mmDaySelectedBackground: color-mix(in srgb, var(--mm-accent) 30%, transparent) !important;
+	--mmDaySelectedBorderColor: transparent !important;
+	--mmDaySelectedTodayBackground: color-mix(in srgb, var(--mm-accent) 38%, transparent) !important;
+	--mmDaySelectedTodayBorderColor: transparent !important;
+
+	--mmHighlightColor: var(--mm-accent) !important;
+	--mmHighlightBackground: color-mix(in srgb, var(--mm-accent) 30%, transparent) !important;
+	--mmHighlightBorderColor: transparent !important;
+
+	/* The dot under days with events. */
+	--mmDayBusyColor: var(--mm-accent) !important;
+}
+
+/* Header: month and year as plain text with quiet arrows either side,
+   and the jump-to-today button moved to the end instead of leading. */
+calendar-minimonth .minimonth-month-box {
+	display: flex !important;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 4px !important;
+}
+
+calendar-minimonth .minimonth-nav-section {
+	margin: 0 !important;
+	border: none !important;
+	background: transparent !important;
+}
+
+calendar-minimonth .minimonth-nav-section:has(.today-button) {
+	order: 3;
+}
+
+calendar-minimonth .minimonth-nav-item {
+	border-inline: none !important;
+}
+
+/* Read-only, disabled inputs underneath; keep them from rendering in the
+   greyed-out disabled colour. */
+calendar-minimonth :is(.minimonth-month-name, .minimonth-year-name) {
+	color: inherit !important;
+	opacity: 1 !important;
+	font-weight: 600 !important;
+}
+
+calendar-minimonth .minimonth-nav-btn {
+	opacity: 0.55;
+	border-radius: var(--button-border-radius) !important;
+}
+
+calendar-minimonth .minimonth-nav-btn:is(:hover, :active) {
+	opacity: 1;
+	background-color: color-mix(in srgb, currentColor 14%, transparent) !important;
+}
+
+/* Weekday initials: small dimmed labels, like the agenda's day headings. */
+calendar-minimonth .minimonth-row-header {
+	font-size: 0.8rem;
+	font-weight: 600;
+	opacity: 0.55;
+}
+
+calendar-minimonth .minimonth-row-header-week,
+calendar-minimonth .minimonth-week {
+	font-size: 0.8rem;
+}
+
+/* Hover: a light fill rather than the native outline, which now has no
+   colour to draw with. */
+calendar-minimonth .minimonth-day:hover[interactive]:not([selected="true"]) {
+	background-color: color-mix(in srgb, currentColor 10%, transparent) !important;
+}
+
+
+/* =====================================================
    TAB ICONS
    ===================================================== */
 
