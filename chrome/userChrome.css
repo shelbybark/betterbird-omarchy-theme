@@ -1474,30 +1474,120 @@ global-search-bar {
 	padding-inline-start: 6px;
 }
 
-/* Date block: the day number in the accent, the weekday in the UI font
-   instead of Trebuchet, month and week dimmed beneath it. */
+/* Date block: the day number in the accent, beside two lines - weekday
+   with the day nav buttons, then "Month Year · CW n" dimmed - all centred
+   on one axis, with the date-picker arrow at the end. */
 #mini-day-image {
-	padding: 8px 6px 10px !important;
+	align-items: center !important;
+	gap: 10px;
+	padding: 8px 6px 10px 10px !important;
 }
 
+/* Natively the number's box is a fixed 1em wide, sized for the stock
+   36px Trebuchet. Two digits at this size spill out of it into the
+   weekday beside it, so let it size to its own text. */
 #datevalue-label {
 	font-family: inherit !important;
-	font-size: 2.6rem !important;
+	/* Sized so the digits span both lines beside them, with the line box
+	   pulled in to the digits' own height so the extra size doesn't make
+	   the block taller. */
+	font-size: 3.4rem !important;
 	font-weight: 700 !important;
-	line-height: 1 !important;
+	line-height: 0.78 !important;
+	inline-size: auto !important;
+	min-inline-size: 1.2em;
+	margin: 0 !important;
 	color: var(--omarchy-accent) !important;
-	margin-inline-end: 8px !important;
+	font-variant-numeric: tabular-nums;
+}
+
+/* The middle column: both lines stacked tight and centred against the
+   number, rather than hanging from the top. */
+#mini-day-image > vbox {
+	justify-content: center;
+	gap: 1px;
+	min-width: 0;
+}
+
+#mini-day-image > vbox > hbox {
+	align-items: center !important;
 }
 
 #weekdayNameLabel {
 	font-family: inherit !important;
 	font-size: 1.15rem !important;
 	font-weight: 600 !important;
-	padding-block-start: 2px !important;
+	line-height: 1.3 !important;
+	padding: 0 !important;
+	margin: 0 !important;
 }
 
 #mini-day-image .monthlabel {
+	margin: 0 !important;
+	font-size: 0.92rem;
 	opacity: 0.6;
+}
+
+/* A thin rule between "Dec 2026" and "CW 53". A border rather than a
+   ::before/::after glyph: a XUL label draws its value text through
+   ::before, and a dot on the month label's ::after didn't render. It
+   takes the label's own dimmed colour. */
+#mini-day-image #currentWeek-label {
+	margin-inline-start: 7px !important;
+	padding-inline-start: 7px !important;
+	border-inline-start: 1px solid currentColor;
+}
+
+/* Controls in one cluster at the end of the weekday line: the day nav
+   buttons pushed right, and the date-picker arrow lifted from its own
+   spot at the far end of the block to sit beside them. Natively the nav
+   buttons trail straight after the weekday and the arrow floats on a
+   different line, which read as three loose bits. */
+#mini-day-image {
+	position: relative;
+}
+
+#mini-day-image > vbox > hbox:first-child {
+	justify-content: space-between !important;
+	/* Room for the arrow, positioned over this end of the line below. */
+	padding-inline-end: 20px;
+}
+
+#weekdayNameLabel {
+	flex: 1 !important;
+}
+
+#miniday-dropdown-button {
+	position: absolute !important;
+	inset-inline-end: 6px;
+	/* Centred on the weekday line. Set by eye against the real pane - the
+	   line's position depends on the number beside it, so it can't be
+	   derived from the padding alone. */
+	top: 19px;
+}
+
+/* Back / today / forward, and the date-picker arrow: small and quiet
+   until hovered, so they don't compete with the date itself. */
+.miniday-nav-buttons,
+#miniday-dropdown-button {
+	opacity: 0.55;
+}
+
+.miniday-nav-buttons:not([disabled]):hover,
+#miniday-dropdown-button:hover,
+#miniday-dropdown-button[open] {
+	opacity: 1;
+}
+
+.miniday-nav-buttons {
+	margin: 0 !important;
+	min-inline-size: 20px !important;
+	min-block-size: 20px !important;
+}
+
+#miniday-dropdown-button {
+	align-self: center !important;
+	margin: 0 !important;
 }
 
 /* Flat nav buttons; hover alone marks the target. */
@@ -1528,6 +1618,18 @@ global-search-bar {
 	background-color: color-mix(in srgb, var(--omarchy-accent) 14%, transparent) !important;
 	color: var(--omarchy-accent) !important;
 	font-weight: 600 !important;
+}
+
+/* The theme-wide .toolbarbutton-icon rule pulls every icon 5px into its
+   label with a negative margin; undo it here so the pill has an even gap. */
+#todaypane-new-event-button > .toolbarbutton-icon {
+	margin: 0 !important;
+	width: 16px !important;
+	height: 16px !important;
+}
+
+#todaypane-new-event-button > .toolbarbutton-text {
+	padding-inline-start: 6px !important;
 }
 
 #todaypane-new-event-button:not([disabled]):hover {
