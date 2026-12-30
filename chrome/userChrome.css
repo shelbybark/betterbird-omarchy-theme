@@ -1439,6 +1439,198 @@ global-search-bar {
 
 
 /* =====================================================
+   TODAY PANE
+   The calendar sidebar on the right. Natively it's three differently
+   tinted boxes stacked with rules between them, a big Trebuchet date over
+   a grey wash, grey bars for the day headings and bare lines for events.
+   This makes it one surface in the folder pane's tone, with events as
+   cards like the message list's.
+   ===================================================== */
+
+/* One surface throughout, in the same tone as the folder pane on the
+   other side of the window. */
+#today-pane-panel,
+#today-pane-panel > .sidebar-header,
+#today-pane-panel > vbox,
+#today-minimonth-box,
+#mini-day-image,
+#agenda {
+	background-color: var(--layout-background-1) !important;
+	background-image: none !important;
+}
+
+#today-pane-panel > .sidebar-header,
+.today-subpane,
+#agenda,
+#today-pane-splitter {
+	border-color: transparent !important;
+}
+
+/* The pane title is a label for what's below, not content - set back
+   the same way as the thread pane's header row. */
+#today-pane-header {
+	opacity: 0.72;
+	font-weight: 600;
+	padding-inline-start: 6px;
+}
+
+/* Date block: the day number in the accent, the weekday in the UI font
+   instead of Trebuchet, month and week dimmed beneath it. */
+#mini-day-image {
+	padding: 8px 6px 10px !important;
+}
+
+#datevalue-label {
+	font-family: inherit !important;
+	font-size: 2.6rem !important;
+	font-weight: 700 !important;
+	line-height: 1 !important;
+	color: var(--omarchy-accent) !important;
+	margin-inline-end: 8px !important;
+}
+
+#weekdayNameLabel {
+	font-family: inherit !important;
+	font-size: 1.15rem !important;
+	font-weight: 600 !important;
+	padding-block-start: 2px !important;
+}
+
+#mini-day-image .monthlabel {
+	opacity: 0.6;
+}
+
+/* Flat nav buttons; hover alone marks the target. */
+.miniday-nav-buttons,
+#miniday-dropdown-button,
+.today-pane-cycler,
+#today-closer {
+	border-color: transparent !important;
+	box-shadow: none !important;
+}
+
+.miniday-nav-buttons:not([disabled]):hover,
+#miniday-dropdown-button:not([disabled]):hover {
+	background-color: color-mix(in srgb, currentColor 14%, transparent) !important;
+}
+
+/* New Event as a soft accent pill rather than a bare toolbar button - an
+   action, but a quieter one than New Message. */
+#agenda-toolbar {
+	padding: 2px 6px 6px !important;
+}
+
+#todaypane-new-event-button {
+	margin: 0 !important;
+	padding: 4px 10px !important;
+	border: none !important;
+	border-radius: 999px !important;
+	background-color: color-mix(in srgb, var(--omarchy-accent) 14%, transparent) !important;
+	color: var(--omarchy-accent) !important;
+	font-weight: 600 !important;
+}
+
+#todaypane-new-event-button:not([disabled]):hover {
+	background-color: color-mix(in srgb, var(--omarchy-accent) 28%, transparent) !important;
+	box-shadow: none !important;
+}
+
+/* Agenda list */
+#agenda {
+	padding: 0 6px 6px !important;
+}
+
+/* "Today", "Tomorrow", dates: small dimmed section labels instead of
+   grey bars across the pane. */
+.agenda-date-header {
+	margin-inline: 0 !important;
+	margin-block: 12px 4px !important;
+	padding: 0 4px !important;
+	background-color: transparent !important;
+	font-size: 0.85rem !important;
+	font-weight: 700 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	opacity: 0.6;
+}
+
+.agenda-listitem:first-child .agenda-date-header {
+	margin-block-start: 4px !important;
+}
+
+/* Each event as a card, its calendar's colour down the leading edge in
+   place of the little dot - the same bar a selected message card gets. */
+.agenda-listitem-details {
+	margin-block-end: 4px;
+	padding: 6px 8px 6px 12px !important;
+	border-radius: var(--button-border-radius, 6px) !important;
+	background-color: var(--layout-background-0) !important;
+	box-shadow: inset 4px 0 0 0 var(--item-backcolor) !important;
+}
+
+.agenda-listitem-calendar {
+	display: none !important;
+}
+
+/* Time and "in 2 hours" on a small line above, title below at full size. */
+.agenda-listitem-details-inner {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-areas: "time relative" "title title";
+	column-gap: 6px;
+	align-items: baseline;
+	min-width: 0;
+}
+
+.agenda-listitem-time {
+	grid-area: time;
+	margin: 0 !important;
+	font-size: 0.85rem;
+	opacity: 0.72;
+}
+
+.agenda-listitem-relative {
+	grid-area: relative;
+	justify-self: end;
+}
+
+.agenda-listitem-title {
+	grid-area: title;
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* All-day events: natively a solid block of the calendar's colour. Tint
+   the card with it instead, keeping the bar and the normal text colour. */
+.agenda-listitem-all-day .agenda-listitem-details {
+	margin-block: 0 4px !important;
+	padding-inline: 12px 8px !important;
+	background-color: color-mix(in srgb, var(--item-backcolor) 22%, var(--layout-background-0)) !important;
+	color: inherit !important;
+}
+
+/* Happening now: the relative-time label as an accent chip. */
+.agenda-listitem-now .agenda-listitem-relative {
+	background-color: color-mix(in srgb, var(--omarchy-accent) 28%, transparent) !important;
+	color: var(--omarchy-accent) !important;
+}
+
+/* Selected (with focus in the list): the message list's selected-card look. */
+#agenda:focus .agenda-listitem.selected .agenda-listitem-details {
+	background-color: var(--tree-card-background-current, var(--layout-background-0)) !important;
+	color: inherit !important;
+	box-shadow: inset 4px 0 0 0 var(--omarchy-accent) !important;
+}
+
+#agenda:focus .agenda-listitem-now.selected .agenda-listitem-relative {
+	background-color: color-mix(in srgb, var(--omarchy-accent) 28%, transparent) !important;
+	color: var(--omarchy-accent) !important;
+}
+
+
+/* =====================================================
    TAB ICONS
    ===================================================== */
 
